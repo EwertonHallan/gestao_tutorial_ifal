@@ -1,0 +1,207 @@
+{
+  "modulos": [
+    {
+      "id": "patrimonio",
+      "sistema_id": "SIPAC",
+      "nome": "Patrimônio Móvel",
+      "caminho_relativo": "Patrimonio/",
+      "descricao": "Gestão, tombamento, transferências, inventário e RMB de bens permanentes."
+    },
+    {
+      "id": "transporte",
+      "sistema_id": "SIPAC",
+      "nome": "Transporte",
+      "caminho_relativo": "Transporte/",
+      "descricao": "Gestão da frota institucional, reservas de veículos, escalas de motoristas e multas."
+    },
+    {
+      "id": "almoxarifado",
+      "sistema_id": "SIPAC",
+      "nome": "Almoxarifado",
+      "caminho_relativo": "Almoxarifado/",
+      "descricao": "Gestão de estoque de materiais de consumo, requisições, fornecimento e entradas por NF."
+    },
+    {
+      "id": "catalogo",
+      "sistema_id": "SIPAC",
+      "nome": "Catálogo de Materiais",
+      "caminho_relativo": "Catalogo/",
+      "descricao": "Padronização e cadastro de materiais e itens permanentes/consumo alinhados ao CATMAT."
+    },
+    {
+      "id": "compras",
+      "sistema_id": "SIPAC",
+      "nome": "Compras de Materiais",
+      "caminho_relativo": "Compras/",
+      "descricao": "Processos de compra direta, dispensa de licitação e cotações de preços."
+    },
+    {
+      "id": "licitacao",
+      "sistema_id": "SIPAC",
+      "nome": "Licitação",
+      "caminho_relativo": "Licitacao/",
+      "descricao": "Editais, pregões e certames licitatórios."
+    },
+    {
+      "id": "registro_preco",
+      "sistema_id": "SIPAC",
+      "nome": "Registro de Preço",
+      "caminho_relativo": "RegistroPreco/",
+      "descricao": "Atas de registro de preço e adesões a atas (carona)."
+    },
+    {
+      "id": "contratos",
+      "sistema_id": "SIPAC",
+      "nome": "Contratos",
+      "caminho_relativo": "Contratos/",
+      "descricao": "Gestão e fiscalização de instrumentos contratuais e termos aditivos."
+    },
+    {
+      "id": "liquidacao",
+      "sistema_id": "SIPAC",
+      "nome": "Liquidação de Despesa",
+      "caminho_relativo": "Liquidacao/",
+      "descricao": "Atesto de serviços, recebimento e liquidação contábil de notas fiscais."
+    },
+    {
+      "id": "orcamento",
+      "sistema_id": "SIPAC",
+      "nome": "Orçamento",
+      "caminho_relativo": "Orcamento/",
+      "descricao": "Dotação orçamentária, descentralização e emissão de empenhos no SIAFI."
+    },
+    {
+      "id": "protocolo",
+      "sistema_id": "SIPAC",
+      "nome": "Protocolo",
+      "caminho_relativo": "Protocolo/",
+      "descricao": "Autuação, despacho e tramitação de processos administrativos eletrônicos."
+    },
+    {
+      "id": "sigrh_ferias",
+      "sistema_id": "SIGRH",
+      "nome": "Férias",
+      "caminho_relativo": "Ferias/",
+      "descricao": "Programação, parcelamento e alteração de férias de servidores."
+    },
+    {
+      "id": "sigrh_ponto",
+      "sistema_id": "SIGRH",
+      "nome": "Frequência e Ponto Eletrônico",
+      "caminho_relativo": "Ponto/",
+      "descricao": "Espelho de ponto, compensação de banco de horas e abonos."
+    },
+    {
+      "id": "sigrh_progressao",
+      "sistema_id": "SIGRH",
+      "nome": "Progressão Funcional",
+      "caminho_relativo": "Progressao/",
+      "descricao": "Avaliação de desempenho e progressão por capacitação ou mérito."
+    },
+    {
+      "id": "sigrh_afastamentos",
+      "sistema_id": "SIGRH",
+      "nome": "Afastamentos e Concessões",
+      "caminho_relativo": "Afastamentos/",
+      "descricao": "Licenças médicas, capacitação e afastamentos legais."
+    },
+    {
+      "id": "sigrh_dependentes",
+      "sistema_id": "SIGRH",
+      "nome": "Cadastro de Dependentes",
+      "caminho_relativo": "Dependentes/",
+      "descricao": "Inclusão de dependentes para fins de previdência e imposto de renda."
+    },
+    {
+      "id": "sigadmin_perfis",
+      "sistema_id": "SIGADMIN",
+      "nome": "Permissões e Perfis de Acesso",
+      "caminho_relativo": "Perfis/",
+      "descricao": "Concessão, auditoria e revogação de perfis de usuários nos sistemas."
+    },
+    {
+      "id": "sigadmin_unidades",
+      "sistema_id": "SIGADMIN",
+      "nome": "Gestão de Unidades e Chefias",
+      "caminho_relativo": "Unidades/",
+      "descricao": "Cadastro de setores, portarias de chefia e centros de custo."
+    },
+    {
+      "id": "sigadmin_hierarquia",
+      "sistema_id": "SIGADMIN",
+      "nome": "Hierarquia Organizacional",
+      "caminho_relativo": "Hierarquia/",
+      "descricao": "Organograma e árvore de subordinação das unidades administrativas."
+    },
+    {
+      "id": "suap_ensino",
+      "sistema_id": "SUAP",
+      "nome": "Ensino",
+      "caminho_relativo": "Ensino/",
+      "descricao": "Gestão acadêmica integral, cursos, matrizes curriculares, diários eletrônicos, turmas, notas, frequências, PIT/RIT e diplomas."
+    },
+    {
+      "id": "suap_pesquisa",
+      "sistema_id": "SUAP",
+      "nome": "Pesquisa e Inovação",
+      "caminho_relativo": "Pesquisa/",
+      "descricao": "Submissão e acompanhamento de editais de pesquisa, bolsas PIBIC, currículos Lattes/CNPq, laboratórios, editora e patentes/INPI."
+    },
+    {
+      "id": "suap_extensao",
+      "sistema_id": "SUAP",
+      "nome": "Extensão",
+      "caminho_relativo": "Extensao/",
+      "descricao": "Projetos e editais de extensão, estágios, convênios de cooperação, cadastro de egressos e demandas da comunidade."
+    },
+    {
+      "id": "suap_rh",
+      "sistema_id": "SUAP",
+      "nome": "Gestão de Pessoas",
+      "caminho_relativo": "GestaoPessoas/",
+      "descricao": "Ponto eletrônico, Programa de Gestão e Desempenho (PGD), férias, desenvolvimento na carreira, progressão e assentamento funcional."
+    },
+    {
+      "id": "suap_admin",
+      "sistema_id": "SUAP",
+      "nome": "Administração",
+      "caminho_relativo": "Administracao/",
+      "descricao": "Gestão de almoxarifado, patrimônio, frota e viagens, contratos, compras, orçamento, agendamento de salas e chaves."
+    },
+    {
+      "id": "suap_institucional",
+      "sistema_id": "SUAP",
+      "nome": "Documentos e Processos Eletrônicos",
+      "caminho_relativo": "GestaoInstitucional/",
+      "descricao": "Documentos Eletrônicos, Processos Eletrônicos (Processos, Consultas, Tramitação), assinatura ICP-Brasil e Gestão Institucional."
+    },
+    {
+      "id": "suap_social",
+      "sistema_id": "SUAP",
+      "nome": "Serviço Social e Assistência Estudantil",
+      "caminho_relativo": "ServicoSocial/",
+      "descricao": "Programas sociais, editais de auxílios estudantis, questionário socioeconômico, atendimentos do serviço social e controle de refeições (RU)."
+    },
+    {
+      "id": "suap_saude",
+      "sistema_id": "SUAP",
+      "nome": "Saúde e Qualidade de Vida",
+      "caminho_relativo": "Saude/",
+      "descricao": "Prontuário clínico eletrônico (médico, enfermagem, odontologia, nutrição e psicologia), atestados, exames e cartão vacinal."
+    },
+    {
+      "id": "suap_comunicacao",
+      "sistema_id": "SUAP",
+      "nome": "Comunicação Social",
+      "caminho_relativo": "Comunicacao/",
+      "descricao": "Gestão de eventos institucionais, inscrições online, credenciamento, certificação digital, enquetes, clipping e banners."
+    },
+    {
+      "id": "suap_ti",
+      "sistema_id": "SUAP",
+      "nome": "Tecnologia da Informação",
+      "caminho_relativo": "TI/",
+      "descricao": "Catálogo digital de serviços de TI, chamados, inventário de máquinas, autenticação LDAP e credenciais de rede Wi-Fi/Eduroam."
+    }
+  ]
+}

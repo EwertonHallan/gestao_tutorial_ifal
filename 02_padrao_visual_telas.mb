@@ -1,0 +1,133 @@
+# 02 — Padrão Visual de Telas, Capturas & Redação Técnica
+
+> **Guia do Arquivo para o Desenvolvedor e a IA:**
+> - **Papel & Responsabilidade:** Define as diretrizes visuais, regras de nomenclatura de elementos de tela, formatos de captura de imagens e redação técnica dos tutoriais do SIPAC.
+> - **Conteúdo Abordado:** Padrão das telas SIPAC, regras de estilo para cliques e menus, caixas de alerta e políticas de anonimização (LGPD).
+> - **Como Incluir ou Alterar Critérios:** Adicione novas convenções de marcação ou formatação visual nesta seção.
+> - **O que NÃO deve ser incluído aqui:** Regras de negócio (use `01`), segurança e senhas (use `03`), fluxo de compilação (use `04`).
+
+---
+
+## 1. Padrão de Nomenclatura e Sintaxe de Instruções
+Para manter a clareza e uniformidade em todos os manuais, deve-se adotar rigorosamente a seguinte convenção textual:
+
+| Elemento | Sintaxe / Estilo | Exemplo no Manual |
+| :--- | :--- | :--- |
+| **Caminho no Menu** | `Módulo > Submenu > Ação` | `SIPAC > Módulos > Portal do Servidor > Requisições > Material` |
+| **Botão de Ação** | **[Nome do Botão]** | Clique em **[Continuar]**, selecione **[Gravar]** |
+| **Campo de Formulário** | **Nome do Campo** | Preencha o campo **Data de Saída** |
+| **Aba / Guia de Tela** | *Nome da Aba* | Acesse a aba *Dados do Responsável* |
+| **Valor Digitado / Código** | `Código ou Valor` | Digite `123456` no campo **Processo** |
+| **Mensagem do Sistema** | *"Texto da Mensagem"* | O sistema exibirá *"Operação realizada com sucesso"* |
+
+---
+
+## 2. Caixas de Alerta e Destaque (Callouts)
+Utilizar as caixas de destaque GitHub Markdown para orientações críticas:
+
+> [!NOTE]
+> Informações contextuais, notas de esclarecimento e orientações complementares.
+
+> [!TIP]
+> Dicas de produtividade, atalhos de navegação e filtros recomendados para buscas mais rápidas.
+
+> [!IMPORTANT]
+> Ações obrigatórias para que a rotina tenha validade jurídica ou sistêmica (ex.: atesto obrigatório, assinatura digital).
+
+> [!WARNING]
+> Atenção a impactos operacionais (ex.: impossibilidade de cancelar requisição após atendimento pelo almoxarifado).
+
+> [!CAUTION]
+> Ações de alto risco de erro irreversível (ex.: baixa definitiva de patrimônio, anulação de empenho).
+
+---
+
+## 3. Diretrizes para Captura de Imagens (Prints)
+1. **Anonimização e LGPD:**
+   - Ocultar ou tarjar dados sensíveis de pessoas físicas (CPF, telefones pessoais, contas bancárias e dados de saúde).
+   - Preferir o uso de dados de homologação/teste ou exemplos institucionais fictícios.
+2. **Localização dos Arquivos:**
+   - Imagens dos tutoriais devem ser armazenadas em `/Tutorial/imagens/<modulo>/`.
+   - Nomenclatura: `<modulo>_<rotina>_passo<numero>.png` (ex.: `transporte_solicitar_veiculo_passo01.png`).
+3. **Formatação Gráfica:**
+   - Destaque com borda retangular vermelha (stroke de 2px a 3px) no campo ou botão que deve ser clicado.
+   - Resolução legível (preferencialmente capturas com escala 100% de navegador desktop).
+
+---
+
+## 4. Diagramas de Fluxo
+Sempre que uma rotina envolver mais de 2 etapas ou múltiplos atores, deve ser incluído um fluxograma com notação `mermaid` no início do tutorial, representando o caminho feliz e desvios de aprovação.
+
+---
+
+## 5. Padrão da Barra Superior Unificada (Navegação em Pílula)
+Todas as telas de visualização da documentação (tanto o manual diagramado quanto o simulador e o banco) devem obrigatoriamente adotar a **mesma barra superior de navegação padronizada**:
+
+1. **Botão Voltar:** `&larr; Voltar para a Busca` (link direto para `index.html`).
+2. **Título do Tutorial:** Identificação com tag de categoria e título do tutorial ativo (ex.: `TUT-PAT-01 — Tombamento Manual de Bens Móveis`).
+3. **Seletor de Modo (Segmented Control em Pílula):**
+   - **`📖 Manual (Roteiro Oficial)`**: Visualização em formato de apostila oficial diagramada (estilo UFRN/IFAL) pronta para leitura e PDF.
+   - **`🖥️ Telas do SIPAC`**: Formulários interativos fiéis com navegação por passos guiados e preenchimento didático.
+   - **`🗄️ Tabelas do Banco (DER)`**: Estrutura física das tabelas PostgreSQL, PKs/FKs e matriz De-Para.
+4. **Dropdown de Seleção de Tutoriais:** Menu suspenso `<select>` com todas as rotinas disponíveis, sincronizado com o modo ativo.
+5. **Botão de Exportação:** `🖨️ PDF` integrado com regras `@media print`.
+
+---
+
+## 6. Padrão do Manual Apostilado Oficial (Estilo Roteiro SIPAC)
+Para implementações de novos manuais ou roteiros institucionais, deve-se adotar o padrão estabelecido em `app/manual.html`:
+
+- **Folha A4 Simulação:** Largura máxima de 960px centralizada, fundo branco com sombra sutil para contraste na tela e bordas limpas na impressão.
+- **Cabeçalho Governamental:** Brasão/Identificação `INSTITUTO FEDERAL DE ALAGOAS — IFAL`, diretoria responsável, código do tutorial, versão e documento de referência.
+- **Bloco de Fluxo Operacional:** Caixa destacada com o nome do fluxo e cor corporativa azul SIPAC (`#0d47a1`).
+- **Seção de Descrição & Acesso:** Caixa explicativa e trilha visual com setas (`SIPAC → Módulos → ...`).
+- **Telas Reais Simuladas no Corpo:**
+  - Janela emulada com cabeçalho azul degradê `#2b5982` a `#1c4b75`.
+  - Formulário com labels à direita em cinza-azulado (`#f0f4f8`) e valores preenchidos em azul-marinho.
+  - Balões de dica/atenção em amarelo suave (`#fffde7`) com borda âmbar (`#f57f17`).
+- **Documentos de Saída Oficiais:**
+  - Minuta fiel do **Termo de Responsabilidade** (cabeçalho oficial, cláusula de guarda do Decreto 9.373/2018, tabela de bens e linhas de assinatura).
+  - Plaqueta de **Etiqueta Patrimonial** com numeração de 10 dígitos e código de barras visual em CSS.
+- **CSS para PDF (@media print):** `page-break-inside: avoid` em blocos de etapas e janelas, remoção automática de barras de ferramentas e margens perfeitas para folha A4.
+
+---
+
+## 7. Padrão da Central de Busca Multissistemas
+A tela inicial (`app/index.html`) deve suportar expansão contínua para novos sistemas integrados através da seguinte arquitetura:
+
+1. **Configuração Modular (`app/sistemas.json`):**
+   - Cada sistema institucional (SIPAC, SIGRH, SIGADMIN, SUAP, etc.) possui identificador, sigla, nome, descrição e lista de módulos associados.
+2. **Filtros Conectados:**
+   - Seletor de Sistema com atualização dinâmica e imediata do Seletor de Módulos.
+   - Filtragem combinada em tempo real: Texto de Busca + Sistema + Módulo.
+3. **Organização Física no Repositório:**
+   - Pastas hierarquizadas por sistema: `Tutorial/<SISTEMA>/<MODULO>/`.
+   - Exemplo: `Tutorial/SIPAC/Patrimonio/`, `Tutorial/SIGRH/Ferias/`, `Tutorial/SUAP/GestaoInstitucional/`.
+
+---
+
+## 8. Padrão Visual e Design System por Sistema (Fidelidade ao Site Oficial)
+
+> [!IMPORTANT]
+> **Regra Obrigatória de Fidelidade Visual:** Ao montar o manual (`app/manual.html`) e as telas simuladas (`app/tutorial.html`), deve-se utilizar obrigatoriamente o **design visual oficial do respectivo sistema** (paleta de cores, cabeçalhos, botões, badges de status, abas e caixas de conteúdo).
+
+### 8.1 Design System do SUAP (`https://suap.ifal.edu.br/comum/design_system/`)
+Para todos os tutoriais pertencentes ao sistema **SUAP**, tanto as janelas emuladas do manual quanto o simulador interativo devem aplicar o tema oficial do SUAP IFAL (`main_default.css`):
+
+1. **Paleta Institucional SUAP:**
+   - **Cor Primária Institucional (Verde-Petróleo / Teal Escuro):** `#094E45` (`--primary-800`) e `#097164` (`--primary-750`) em cabeçalhos de seção, caixas (`div.box`) e trilhas de navegação (`#breadcrumbs`).
+   - **Menu Lateral Esquerdo (`aside.nav`):** Fundo grafite escuro `#262626` (`--grey-850`), texto branco `#FFFFFF`, item ativo/hover em turquesa vibrante `#25F4D8` (`--primary-400`) e campo de busca com borda inferior `#666666`.
+   - **Destaque do Manual (Flow Badge / Títulos):** Verde-petróleo `#094E45` e verde SUAP `#1FAD34`.
+2. **Botões em Formato Pílula (`.action-bar .btn`):**
+   - Todos os botões de ação no SUAP possuem bordas arredondadas em pílula (`border-radius: 25px`, `padding: 6px 14px`, `font-weight: 600`):
+     - **`.btn.success` (Ações Positivas / Salvar / Apensar Processo / Adicionar):** Fundo verde `#1FAD34`, texto branco `#FFFFFF`.
+     - **`.btn.primary` (Ações Principais / Encaminhar / Imprimir / Visualizar):** Fundo azul `#008DCC`, texto branco `#FFFFFF`.
+     - **`.btn.danger` (Ações Destrutivas / Desapensar Processo / Cancelar):** Fundo vermelho `#C20A0A`, texto branco `#FFFFFF`.
+     - **`.btn.default` (Ações Neutras / Voltar / Mais Opções):** Fundo cinza `#D9D9D9`, texto `#1A1A1A`.
+3. **Badges de Status (`span.status`) e Caixas (`div.box`):**
+   - Status em pílula (`border-radius: 25px`): `Em trâmite` / `Ativo` com fundo `#CCFFD6` e borda `#2AD544`; `Anexado` com fundo `#CCEFFF` e borda `#008DCC`; `Aguardando` com fundo `#FFFFCC` e borda `#FFF719`.
+   - Dados Gerais exibidos em lista de definição (`dl.definition-list`), Linha do Tempo com blocos indentados (`div.general-box.indented`) para documentos incorporados por anexação (`Documentos anexados pelo Processo...`) e seções organizadas nas abas `Linha do Tempo` e `Processos Apensados, Anexados e Relacionados` com acordeões (`div.box` com título em `#097164`).
+4. **Omissão de Tabelas de Banco de Dados:**
+   - Enquanto a base de dados do SUAP não for disponibilizada, nenhuma etiqueta de coluna (`colBanco`) ou aba de banco de dados (`DER`) deve ser exibida nos tutoriais do SUAP.
+
+

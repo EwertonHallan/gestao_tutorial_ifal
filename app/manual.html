@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roteiro Operacional SIPAC — Módulo de Patrimônio Móvel IFAL</title>
+  <style>
+    :root {
+      --sipac-blue: #1c4b75;
+      --sipac-blue-light: #2c689c;
+      --sipac-header-bg: #e6eef6;
+      --sipac-border: #b8c9d9;
+      --sipac-label-bg: #edf2f7;
+      --ifal-green: #1b5e20;
+      --ifal-red: #c62828;
+      --page-bg: #525659;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      background-color: var(--page-bg);
+      color: #222;
+      padding: 20px 10px;
+    }
+
+    /* Barra de Ferramentas Superior Fixa */
+    .toolbar-top {
+      position: sticky;
+      top: 10px;
+      z-index: 999;
+      background: #ffffff;
+      max-width: 960px;
+      margin: 0 auto 20px auto;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .toolbar-top .left-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav {
+      background: #eef2f6;
+      color: var(--sipac-blue);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      border: 1px solid #cfd8dc;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-nav:hover { background: #dfe7ef; }
+
+    .select-tutorial {
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      border: 1px solid #b0bec5;
+      border-radius: 5px;
+      outline: none;
+      font-weight: 600;
+      color: var(--sipac-blue);
+      max-width: 420px;
+    }
+
+    .btn-print {
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-print:hover { background: #1b5e20; }
+
+    /* Seletor de Modo Padronizado */
+    .mode-switch-group {
+      display: flex;
+      background: #e0e0e0;
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 16px;
+      border-radius: 18px;
+      font-size: 0.84rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #555;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: #0d47a1;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    /* Folha do Manual (Estilo A4 Oficial) */
+    .manual-sheet {
+      background: #ffffff;
+      max-width: 960px;
+      margin: 0 auto 30px auto;
+      padding: 50px 60px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.35);
+      border-radius: 2px;
+      min-height: 1000px;
+      position: relative;
+    }
+
+    /* Cabeçalho Oficial do Roteiro (Igual UFRN / IFAL) */
+    .sheet-header {
+      border-bottom: 2px solid #0d47a1;
+      padding-bottom: 14px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .sheet-header .inst-titles {
+      font-size: 0.82rem;
+      color: #37474f;
+      line-height: 1.4;
+    }
+
+    .sheet-header .main-doc-title {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: #0d47a1;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sheet-header .sub-doc-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #1b5e20;
+    }
+
+    .sheet-header .doc-meta {
+      text-align: right;
+      font-size: 0.78rem;
+      color: #607d8b;
+      line-height: 1.5;
+    }
+
+    .sheet-header .doc-meta strong { color: #263238; }
+
+    /* Seção de Funcionalidade */
+    .flow-badge-box {
+      background: #f0f4f8;
+      border-left: 5px solid #0d47a1;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .flow-badge-box .flow-subtitle {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      font-weight: bold;
+      color: #546e7a;
+      letter-spacing: 0.5px;
+    }
+
+    .flow-badge-box .flow-title {
+      font-size: 1.3rem;
+      color: #0d47a1;
+      font-weight: bold;
+      margin: 4px 0 6px 0;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      color: #0d47a1;
+      font-weight: bold;
+      margin: 22px 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #cfd8dc;
+      padding-bottom: 5px;
+    }
+
+    .section-desc {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #37474f;
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    .access-path-box {
+      background: #e3f2fd;
+      border: 1px solid #bbdefb;
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      color: #0d47a1;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .access-path-box strong { font-weight: bold; }
+    .access-path-box .path-trail { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: #1565c0; }
+
+    /* Etapas e Telas do SIPAC */
+    .step-block {
+      margin-bottom: 35px;
+      page-break-inside: avoid;
+    }
+
+    .step-instruction {
+      font-size: 0.95rem;
+      color: #263238;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .step-instruction strong { color: #0d47a1; }
+
+    /* Caixa que emula com exatidão a janela do SIPAC */
+    .sipac-screenshot-frame {
+      border: 1px solid #78909c;
+      border-radius: 3px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+      background: #ffffff;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .sipac-window-bar {
+      background: linear-gradient(to bottom, #2b5982 0%, #1c4b75 100%);
+      color: #ffffff;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #0f2c47;
+    }
+
+    .sipac-menu-crumbs {
+      background: #f5f8fa;
+      border-bottom: 1px solid #dce4ec;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      color: #555;
+    }
+
+    .sipac-menu-crumbs strong { color: #1c4b75; }
+
+    .sipac-body-content {
+      padding: 16px 20px;
+    }
+
+    .sipac-form-header {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #1c4b75;
+      border-bottom: 2px solid #1c4b75;
+      padding-bottom: 5px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .sipac-table-layout {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+
+    .sipac-table-layout tr { border-bottom: 1px solid #eceff1; }
+
+    .sipac-table-layout td.lbl {
+      background-color: #f0f4f8;
+      color: #37474f;
+      font-weight: bold;
+      text-align: right;
+      padding: 7px 12px;
+      width: 32%;
+      vertical-align: middle;
+      border-right: 1px solid #e0e0e0;
+    }
+
+    .sipac-table-layout td.lbl .req { color: #d32f2f; margin-left: 2px; }
+
+    .sipac-table-layout td.fld {
+      background-color: #ffffff;
+      padding: 7px 14px;
+      color: #212121;
+    }
+
+    .field-box {
+      border: 1px solid #90a4ae;
+      background: #fdfdfd;
+      padding: 4px 8px;
+      border-radius: 2px;
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #1a237e;
+      min-width: 250px;
+    }
+
+    .field-box.long { width: 95%; }
+
+    .btn-mock-bar {
+      text-align: center;
+      padding: 10px;
+      background: #eef2f6;
+      border-top: 1px solid #dce4ec;
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-mock {
+      padding: 5px 14px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      border-radius: 3px;
+      border: 1px solid #90a4ae;
+      background: linear-gradient(to bottom, #ffffff 0%, #e2e8ee 100%);
+      color: #263238;
+      cursor: default;
+    }
+
+    .btn-mock.btn-primary {
+      background: linear-gradient(to bottom, #2b5982 0%, #1c4b75 100%);
+      color: #fff;
+      border-color: #0f2c47;
+    }
+
+    .btn-mock.btn-success {
+      background: linear-gradient(to bottom, #388e3c 0%, #1b5e20 100%);
+      color: #fff;
+      border-color: #1b5e20;
+    }
+
+    /* Anotações e Balões Chamativos no estilo do PDF de Roteiro */
+    .callout-balloon {
+      background: #fffde7;
+      border: 1px solid #ffd54f;
+      border-left: 4px solid #f57f17;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 0.85rem;
+      color: #5d4037;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .callout-balloon .icon { font-size: 1.1rem; }
+
+    .annotation-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffebee;
+      border: 1px dashed #e53935;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 0.78rem;
+      color: #b71c1c;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    /* Mensagem de Sucesso SIPAC */
+    .sipac-msg-success {
+      background-color: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #1b5e20;
+      padding: 10px 15px;
+      border-radius: 3px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Tabela de Dados no SIPAC (Ex: Bens adicionados) */
+    .sipac-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.82rem;
+    }
+
+    .sipac-grid-table th {
+      background: #255885;
+      color: #ffffff;
+      padding: 6px 10px;
+      text-align: left;
+      border: 1px solid #1c4b75;
+    }
+
+    .sipac-grid-table td {
+      padding: 6px 10px;
+      border: 1px solid #cfd8dc;
+    }
+
+    .sipac-grid-table tr:nth-child(even) { background-color: #f7fafc; }
+
+    /* Modelos de Documentos Oficiais (Termo e Etiquetas) */
+    .doc-preview-wrapper {
+      border: 2px dashed #90a4ae;
+      background: #fafafa;
+      padding: 25px 30px;
+      margin: 15px 0;
+      font-family: "Times New Roman", Times, serif;
+      color: #111;
+      position: relative;
+    }
+
+    .termo-header {
+      text-align: center;
+      line-height: 1.3;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #bbb;
+      padding-bottom: 10px;
+    }
+
+    .termo-header h4 { font-size: 1rem; text-transform: uppercase; margin-bottom: 3px; }
+    .termo-header h5 { font-size: 0.9rem; font-weight: normal; }
+    .termo-header h3 { font-size: 1.1rem; margin-top: 8px; font-weight: bold; text-decoration: underline; }
+
+    .termo-clause {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    .termo-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.82rem;
+    }
+
+    .termo-table th, .termo-table td {
+      border: 1px solid #444;
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    .termo-signatures {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 35px;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .signature-line {
+      width: 280px;
+      border-top: 1px solid #222;
+      padding-top: 4px;
+      margin-top: 30px;
+    }
+
+    /* Etiqueta Patrimonial */
+    .barcode-tag-container {
+      display: inline-block;
+      border: 2px solid #263238;
+      border-radius: 4px;
+      padding: 10px 16px;
+      background: #ffffff;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin: 10px 0;
+    }
+
+    .tag-inst { font-size: 0.75rem; font-weight: bold; letter-spacing: 0.5px; }
+    .tag-number { font-size: 1.3rem; font-weight: bold; letter-spacing: 2px; margin: 4px 0; font-family: monospace; }
+    .tag-barcode-lines {
+      background: repeating-linear-gradient(90deg, #000 0px, #000 2px, #fff 2px, #fff 4px, #000 4px, #000 7px, #fff 7px, #fff 9px);
+      height: 34px;
+      width: 190px;
+      margin: 0 auto 4px auto;
+    }
+    .tag-desc { font-size: 0.72rem; color: #555; }
+
+    /* Rodapé da Folha */
+    .sheet-footer {
+      border-top: 1px solid #cfd8dc;
+      padding-top: 14px;
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #78909c;
+    }
+
+    .sheet-footer strong { color: #455a64; }
+
+    /* ================= TEMA OFICIAL SUAP (Design System SUAP IFAL) ================= */
+    body.theme-suap .sheet-header {
+      border-bottom: 3px solid #094E45;
+    }
+    body.theme-suap .main-doc-title {
+      color: #094E45;
+    }
+    body.theme-suap .sub-doc-title {
+      color: #1FAD34;
+    }
+    body.theme-suap .flow-badge-box {
+      background: #f0f9f7;
+      border-left: 5px solid #094E45;
+    }
+    body.theme-suap .flow-title {
+      color: #094E45;
+    }
+    body.theme-suap .section-title {
+      color: #094E45;
+      border-bottom-color: #cde7e3;
+    }
+    body.theme-suap .sipac-screenshot-frame {
+      border: 1px solid #d0dedb;
+      border-radius: 6px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      grid-template-rows: auto auto 1fr;
+    }
+    body.theme-suap .sipac-window-bar {
+      grid-column: 1 / -1;
+      background: #094E45;
+      color: #ffffff;
+      border-bottom: 2px solid #00E5C7;
+    }
+    body.theme-suap .suap-sidebar-mock {
+      grid-column: 1 / 2;
+      grid-row: 2 / 4;
+      background: #262626;
+      color: #ffffff;
+      padding: 12px 10px;
+      font-size: 0.75rem;
+      border-right: 1px solid #1a1a1a;
+    }
+    body.theme-suap .suap-sidebar-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fff;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #444;
+    }
+    body.theme-suap .suap-sidebar-logo span {
+      color: #1FAD34;
+      font-size: 0.8rem;
+      margin-left: 4px;
+    }
+    body.theme-suap .suap-sidebar-search {
+      background: #1c1c1c;
+      border-bottom: 1px solid #666;
+      color: #aaa;
+      padding: 4px 6px;
+      font-size: 0.7rem;
+      margin-bottom: 10px;
+    }
+    body.theme-suap .suap-menu-item {
+      padding: 5px 6px;
+      color: #e0e0e0;
+      border-radius: 3px;
+      margin-bottom: 2px;
+    }
+    body.theme-suap .suap-menu-item.active {
+      color: #25F4D8;
+      font-weight: bold;
+      background: rgba(37, 244, 216, 0.1);
+      border-left: 3px solid #25F4D8;
+    }
+    body.theme-suap .sipac-menu-crumbs {
+      grid-column: 2 / 3;
+      background: #f7fafa;
+      color: #094E45;
+      border-bottom: 1px solid #e0ecea;
+      font-weight: 600;
+    }
+    body.theme-suap .sipac-body-content {
+      grid-column: 2 / 3;
+      background: #ffffff;
+    }
+    body.theme-suap .sipac-form-header {
+      background: #097164;
+      color: #ffffff;
+      border-radius: 5px 5px 0 0;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    body.theme-suap .suap-status-pill {
+      background: #CCFFD6;
+      border: 1px solid #2AD544;
+      color: #064014;
+      border-radius: 25px;
+      padding: 1px 10px;
+      font-size: 0.72rem;
+      font-weight: bold;
+    }
+    body.theme-suap .sipac-table-layout td.lbl {
+      background: #f4f8f7;
+      color: #094E45;
+      border-color: #dce7e5;
+    }
+    body.theme-suap .sipac-grid-table th {
+      background: #097164;
+      border-color: #094E45;
+    }
+    body.theme-suap .btn-mock {
+      border-radius: 25px;
+      padding: 6px 16px;
+      font-weight: 600;
+      border: none;
+      background: #D9D9D9;
+      color: #1A1A1A;
+    }
+    body.theme-suap .btn-mock.btn-primary {
+      background: #1FAD34;
+      color: #ffffff;
+    }
+    body.theme-suap .btn-mock.btn-info-suap {
+      background: #008DCC;
+      color: #ffffff;
+    }
+    body.theme-suap .btn-mock.btn-danger-suap {
+      background: #C20A0A;
+      color: #ffffff;
+    }
+
+    /* REGRAS DE IMPRESSÃO / SALVAMENTO EM PDF (@media print) */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        color: #000 !important;
+      }
+
+      .toolbar-top {
+        display: none !important;
+      }
+
+      .manual-sheet {
+        box-shadow: none !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 15mm 20mm !important;
+        border-radius: 0 !important;
+      }
+
+      .step-block {
+        page-break-inside: avoid !important;
+      }
+
+      .sipac-screenshot-frame {
+        box-shadow: none !important;
+        border: 1px solid #666 !important;
+        page-break-inside: avoid !important;
+      }
+
+      .doc-preview-wrapper {
+        page-break-inside: avoid !important;
+      }
+
+      .real-screen-card {
+        box-shadow: none !important;
+        border: 1px solid #999 !important;
+        page-break-inside: avoid !important;
+      }
+
+      .real-screen-zoom-hint, .img-lightbox {
+        display: none !important;
+      }
+    }
+
+    /* TELAS REAIS DO SISTEMA (CAPTURAS OFICIAIS) */
+    .real-screen-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 10px 0 14px 0;
+    }
+
+    .real-screen-card {
+      background: #ffffff;
+      border: 1px solid #b8c9d9;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(28, 75, 117, 0.12);
+    }
+
+    .real-screen-header {
+      background: linear-gradient(90deg, #1c4b75, #2c689c);
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .real-screen-zoom-hint {
+      font-weight: normal;
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .real-screen-img-wrap {
+      background: #f8fafc;
+      padding: 8px;
+      text-align: center;
+      cursor: zoom-in;
+    }
+
+    .real-screen-img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border: 1px solid #d5dde5;
+      border-radius: 3px;
+    }
+
+    .real-screen-caption {
+      background: #f1f5f9;
+      border-top: 1px solid #dce4ec;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      color: #2c3e50;
+      line-height: 1.4;
+    }
+
+    .img-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.88);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      cursor: zoom-out;
+    }
+
+    .img-lightbox.open {
+      display: flex;
+    }
+
+    .img-lightbox img {
+      max-width: 95vw;
+      max-height: 85vh;
+      border-radius: 6px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+      background: #fff;
+    }
+
+    .img-lightbox-caption {
+      color: #f8fafc;
+      font-size: 0.9rem;
+      text-align: center;
+      max-width: 900px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- BARRA DE FERRAMENTAS SUPERIOR -->
+<div class="toolbar-top">
+  <div class="left-group">
+    <a href="index.html" class="btn-nav" id="btnVoltarBusca">&larr; Voltar para a Busca</a>
+    <div>
+      <span style="font-size:0.75rem; color:#666; font-weight:bold;" id="topOfficialBadge">GUIA OFICIAL SIPAC IFAL</span>
+      <h2 style="font-size:1.05rem; color:#1c4b75;" id="topManualTitle">TUT-PAT-01 — Tombamento Manual de Bens Móveis</h2>
+    </div>
+  </div>
+
+  <div class="mode-switch-group">
+    <button class="mode-btn active" id="btnModoManual">
+      📖 Manual (Roteiro Oficial)
+    </button>
+    <a class="mode-btn" id="btnModoTela" href="tutorial.html?tut=TUT-PAT-01&modo=tela">
+      🖥️ Telas do SIPAC
+    </a>
+    <a class="mode-btn" id="btnModoBanco" href="tutorial.html?tut=TUT-PAT-01&modo=banco">
+      🗄️ Tabelas do Banco (DER)
+    </a>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:8px;">
+        <select id="manualSelect" class="select-tutorial" onchange="trocarManual(this.value)">
+      <optgroup label="Patrimônio Móvel">
+        <option value="TUT-PAT-01">TUT-PAT-01: Tombamento Manual (Outros Tipos de Entrada)</option>
+        <option value="TUT-PAT-02">TUT-PAT-02: Transferência de Bens Móveis</option>
+        <option value="TUT-PAT-03">TUT-PAT-03: Consulta Geral e Inventário</option>
+        <option value="TUT-PAT-04">TUT-PAT-04: Cancelamento de Tombamento</option>
+        <option value="TUT-PAT-05">TUT-PAT-05: Reativação de Tombamento</option>
+        <option value="TUT-PAT-06">TUT-PAT-06: Termo de Acautelamento (Uso Externo)</option>
+        <option value="TUT-PAT-07">TUT-PAT-07: Cadastro e Listagem da Comissão de Inventário</option>
+        <option value="TUT-PAT-08">TUT-PAT-08: Levantamento Patrimonial (Lançamento por Sala)</option>
+        <option value="TUT-PAT-09">TUT-PAT-09: Processamento do Levantamento Patrimonial</option>
+        <option value="TUT-PAT-10">TUT-PAT-10: Relatórios do Levantamento Patrimonial</option>
+        <option value="TUT-PAT-11">TUT-PAT-11: RMB Sintético/Analítico e Fluxo Contábil</option>
+        <option value="TUT-PAT-12">TUT-PAT-12: Ajuste de Responsável pela Localidade (Inventário)</option>
+      </optgroup>
+      <optgroup label="Transportes">
+        <option value="TUT-TRA-01">TUT-TRA-01: Cadastro de Frota e Motoristas</option>
+        <option value="TUT-TRA-02">TUT-TRA-02: Solicitação de Reserva de Veículo Institucional</option>
+        <option value="TUT-TRA-03">TUT-TRA-03: Atendimento e Autorização de Reserva de Veículo</option>
+        <option value="TUT-TRA-04">TUT-TRA-04: Registro de Saída e Retorno de Veículos</option>
+        <option value="TUT-TRA-05">TUT-TRA-05: Cadastro e Gestão de Multas de Trânsito</option>
+        <option value="TUT-TRA-06">TUT-TRA-06: Gestão de Abastecimento de Veículos</option>
+        <option value="TUT-TRA-07">TUT-TRA-07: Gestão de Gastos e Manutenção da Frota</option>
+      </optgroup>
+      <optgroup label="Catálogo de Materiais">
+        <option value="TUT-CAT-01">TUT-CAT-01: Consulta e Solicitação de Cadastro de Material (CATMAT)</option>
+      </optgroup>
+      <optgroup label="Almoxarifado">
+        <option value="TUT-ALM-01">TUT-ALM-01: Requisição de Material de Consumo ao Almoxarifado</option>
+        <option value="TUT-ALM-02">TUT-ALM-02: Atendimento de Requisições e Baixa de Estoque</option>
+        <option value="TUT-ALM-03">TUT-ALM-03: Entrada de Materiais por Nota Fiscal e Estoque</option>
+      </optgroup>
+        <optgroup label="Protocolo">
+          <option value="TUT-PRO-01">TUT-PRO-01: Autuação e Cadastro de Processo Eletrônico</option>
+          <option value="TUT-PRO-02">TUT-PRO-02: Tramitação, Juntada e Despacho de Processos</option>
+        </optgroup>
+        <optgroup label="Orçamento">
+          <option value="TUT-ORC-01">TUT-ORC-01: Consulta de Dotação Orçamentária e Saldos</option>
+          <option value="TUT-ORC-02">TUT-ORC-02: Descentralização de Crédito e Remanejamento</option>
+        </optgroup>
+        <optgroup label="Liquidação de Despesas">
+          <option value="TUT-LIQ-01">TUT-LIQ-01: Atesto de Nota Fiscal e Conformidade de Documentos</option>
+          <option value="TUT-LIQ-02">TUT-LIQ-02: Liquidação de Despesa e Vinculação à Ordem Bancária</option>
+        </optgroup>
+        <optgroup label="Compras de Materiais">
+          <option value="TUT-CMP-01">TUT-CMP-01: Cadastro de Requisição de Compra</option>
+          <option value="TUT-CMP-02">TUT-CMP-02: Consolidação de Compras e Montagem de Pacotes</option>
+        </optgroup>
+        <optgroup label="Licitação">
+          <option value="TUT-LIC-01">TUT-LIC-01: Formalização de Processo Licitatório (Lei 14.133/2021)</option>
+          <option value="TUT-LIC-02">TUT-LIC-02: Julgamento de Propostas, Habilitação e Homologação</option>
+        </optgroup>
+        <optgroup label="Registro de Preço">
+          <option value="TUT-ARP-01">TUT-ARP-01: Adesão à Ata de Registro de Preços (Carona / Participante)</option>
+          <option value="TUT-ARP-02">TUT-ARP-02: Controle de Saldos e Remanejamento de Ata de Registro de Preços</option>
+        </optgroup>
+        <optgroup label="Contratos">
+          <option value="TUT-CON-01">TUT-CON-01: Cadastro e Formalização de Contrato Administrativo</option>
+          <option value="TUT-CON-02">TUT-CON-02: Cadastro de Termo Aditivo e Apostilamento</option>
+        </optgroup>
+        <optgroup label="SIGAdmin — Gestão de Unidades">
+          <option value="TUT-ADM-01">TUT-ADM-01: Adicionar e Remover Unidades Extras ao Usuário</option>
+          <option value="TUT-ADM-02">TUT-ADM-02: Designação e Cadastro de Responsável por Unidade (Chefia e Direção)</option>
+        </optgroup>
+        <optgroup label="SIGAdmin — Permissões e Perfis de Acesso">
+          <option value="TUT-PRF-01">TUT-PRF-01: Concessão e Gestão de Permissões e Papéis de Acesso a Usuários</option>
+          <option value="TUT-PRF-02">TUT-PRF-02: Permissão de Acesso aos Sistemas (Concessão e Bloqueio Global / GRANT & REVOKE)</option>
+        </optgroup>
+        <optgroup label="SUAP — Ensino">
+          <option value="TUT-ENS-01">TUT-ENS-01: Diário Eletrônico (Aulas, Frequência e Notas)</option>
+        </optgroup>
+        <optgroup label="SUAP — Documentos e Processos Eletrônicos">
+          <option value="TUT-DOC-01">TUT-DOC-01: Processos Eletrônicos (Autuação e Tramitação)</option>
+          <option value="TUT-DOC-02">TUT-DOC-02: Apensamento de Processos, Regras e Emissão de PDF</option>
+          <option value="TUT-DOC-03">TUT-DOC-03: Anexação de Processos, Embasamento e Emissão de PDF</option>
+        </optgroup>
+        <optgroup label="SUAP — Gestão de Pessoas">
+          <option value="TUT-RH-01">TUT-RH-01: Registro e Acompanhamento de Ponto Eletrônico</option>
+          <option value="TUT-RH-02">TUT-RH-02: Progressão Funcional por Desempenho (TAE) — Requerimento e Tramitação para CGP</option>
+        </optgroup>
+    </select>
+    <button onclick="window.print()" class="btn-print">
+      🖨️ PDF
+    </button>
+  </div>
+</div>
+
+<!-- FOLHA A4 DO MANUAL -->
+<div class="manual-sheet" id="manualContent">
+  <!-- Conteúdo dinâmico inserido via JavaScript -->
+</div>
+
+<script src="dados_tutoriais.js?v=20261218a"></script>
+<script>
+let manualAtual = "TUT-PAT-01";
+
+const MAPA_PREFIXO_MODULO = {
+    "PAT": { sistema: "SIPAC", modulo: "patrimonio" },
+    "TRA": { sistema: "SIPAC", modulo: "transporte" },
+    "CAT": { sistema: "SIPAC", modulo: "catalogo" },
+    "ALM": { sistema: "SIPAC", modulo: "almoxarifado" },
+    "PRO": { sistema: "SIPAC", modulo: "protocolo" },
+    "ORC": { sistema: "SIPAC", modulo: "orcamento" },
+    "LIQ": { sistema: "SIPAC", modulo: "liquidacao" },
+    "CMP": { sistema: "SIPAC", modulo: "compras" },
+    "LIC": { sistema: "SIPAC", modulo: "licitacao" },
+    "ARP": { sistema: "SIPAC", modulo: "registro_preco" },
+    "CON": { sistema: "SIPAC", modulo: "contratos" },
+    "ADM": { sistema: "SIGADMIN", modulo: "sigadmin_unidades" },
+    "PRF": { sistema: "SIGADMIN", modulo: "sigadmin_perfis" },
+    "ENS": { sistema: "SUAP", modulo: "suap_ensino" },
+    "DOC": { sistema: "SUAP", modulo: "suap_institucional" },
+    "RH": { sistema: "SUAP", modulo: "suap_rh" }
+  };
+
+const INFO_SISTEMAS = {
+  "SIPAC": {
+    id: "SIPAC",
+    sigla: "SIPAC",
+    nomeCompleto: "SIPAC — Sistema Integrado de Patrimônio, Administração e Contratos • IFAL",
+    subtituloInst: "Pró-Reitoria de Administração | Diretoria de Gestão Administrativa e Patrimonial",
+    possuiBanco: true
+  },
+  "SIGADMIN": {
+    id: "SIGADMIN",
+    sigla: "SIGAdmin",
+    nomeCompleto: "IFAL - SIGAdmin — Sistema de Administração dos Sistemas (Técnica e Gestão)",
+    subtituloInst: "Diretoria de Tecnologia da Informação — DTI / IFAL",
+    possuiBanco: true
+  },
+  "SUAP": {
+    id: "SUAP",
+    sigla: "SUAP",
+    nomeCompleto: "SUAP — Sistema Unificado de Administração Pública • IFAL",
+    subtituloInst: "Instituto Federal de Alagoas — Gestão Administrativa e Acadêmica",
+    possuiBanco: false
+  }
+};
+
+function obterInfoSistemaPorCodigo(codigo) {
+  const partes = (codigo || "").split("-");
+  const prefixo = partes.length > 1 ? partes[1] : "";
+  const sisId = (MAPA_PREFIXO_MODULO[prefixo] && MAPA_PREFIXO_MODULO[prefixo].sistema) || "SIPAC";
+  return INFO_SISTEMAS[sisId] || INFO_SISTEMAS["SIPAC"];
+}
+
+function atualizarContextoNavegacao() {
+  const urlParams = new URLSearchParams(window.location.search);
+  let sistema = urlParams.get("sistema");
+  let modulo = urlParams.get("modulo");
+  let q = urlParams.get("q") || urlParams.get("busca");
+
+  const partes = (manualAtual || "").split("-");
+  const prefixo = partes.length > 1 ? partes[1] : "";
+  const inferido = MAPA_PREFIXO_MODULO[prefixo] || { sistema: "SIPAC", modulo: "patrimonio" };
+
+  // Se o usuário trocou para um tutorial de outro sistema no seletor, alinhar o sistema/módulo ao tutorial ativo
+  if (!sistema || sistema !== inferido.sistema) {
+    sistema = inferido.sistema;
+    modulo = inferido.modulo;
+  } else if (!modulo) {
+    modulo = inferido.modulo;
+  }
+
+  // Atualizar o botão Voltar para a Busca
+  const btnVoltar = document.getElementById("btnVoltarBusca");
+  if (btnVoltar) {
+    const paramsRetorno = new URLSearchParams();
+    if (sistema && sistema !== "TODOS") paramsRetorno.set("sistema", sistema);
+    if (modulo && modulo !== "TODOS") paramsRetorno.set("modulo", modulo);
+    if (q) paramsRetorno.set("q", q);
+    
+    const qs = paramsRetorno.toString();
+    btnVoltar.href = qs ? `index.html?${qs}` : "index.html";
+  }
+
+  // Atualizar as abas superiores preservando o contexto e adaptando ao sistema ativo
+  const infoSis = obterInfoSistemaPorCodigo(manualAtual);
+  const paramsAbas = new URLSearchParams();
+  paramsAbas.set("tut", manualAtual);
+  if (sistema && sistema !== "TODOS") paramsAbas.set("sistema", sistema);
+  if (modulo && modulo !== "TODOS") paramsAbas.set("modulo", modulo);
+  if (q) paramsAbas.set("q", q);
+  const qsAbas = paramsAbas.toString();
+
+  const btnTela = document.getElementById("btnModoTela");
+  const btnBanco = document.getElementById("btnModoBanco");
+  const badgeTop = document.getElementById("topOfficialBadge");
+
+  if (badgeTop) badgeTop.textContent = `GUIA OFICIAL ${infoSis.sigla.toUpperCase()} IFAL`;
+  if (btnTela) {
+    btnTela.href = `tutorial.html?${qsAbas}&modo=tela`;
+    btnTela.innerHTML = `🖥️ Telas do ${infoSis.sigla}`;
+  }
+  if (btnBanco) {
+    btnBanco.href = `tutorial.html?${qsAbas}&modo=banco`;
+    btnBanco.style.display = infoSis.possuiBanco ? "inline-flex" : "none";
+  }
+}
+
+function renderizarManual() {
+  const dados = MANUAIS[manualAtual];
+  if (!dados) return;
+
+  const infoSis = obterInfoSistemaPorCodigo(manualAtual);
+  document.body.classList.toggle("theme-suap", infoSis.id === "SUAP");
+  const container = document.getElementById("manualContent");
+  document.getElementById("manualSelect").value = manualAtual;
+  document.getElementById("topManualTitle").textContent = `${dados.codigo} — ${dados.subtituloDoc}`;
+  document.title = `Roteiro Operacional ${infoSis.sigla} — ${dados.codigo} IFAL`;
+  atualizarContextoNavegacao();
+
+  let html = `
+    <!-- CABEÇALHO DO MANUAL -->
+    <div class="sheet-header">
+      <div>
+        <div class="inst-titles">
+          <strong>INSTITUTO FEDERAL DE ALAGOAS — IFAL</strong><br>
+          ${infoSis.subtituloInst}
+        </div>
+        <div class="main-doc-title">${dados.tituloDoc}</div>
+        <div class="sub-doc-title">${dados.subtituloDoc}</div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Código:</strong> ${dados.codigo}</div>
+        <div><strong>Referência:</strong> ${infoSis.sigla} IFAL</div>
+        <div>${dados.versaoDoc}</div>
+      </div>
+    </div>
+
+    <!-- CAIXA DO FLUXO -->
+    <div class="flow-badge-box">
+      <div class="flow-subtitle">Fluxo Operacional a ser Realizado:</div>
+      <div class="flow-title">${dados.nomeFluxo}</div>
+    </div>
+
+    <!-- SEÇÃO: DESCRIÇÃO -->
+    <div class="section-title">1. Descrição da Rotina</div>
+    <p class="section-desc"><strong>Finalidade:</strong> ${dados.descricao}</p>
+
+    <!-- SEÇÃO: ACESSO -->
+    <div class="section-title">2. Acesso no ${infoSis.sigla}</div>
+    <div class="access-path-box">
+      <span>📍</span>
+      <div>
+        <strong>Caminho:</strong> <span class="path-trail">${dados.acesso}</span>
+      </div>
+    </div>
+
+    <!-- SEÇÃO: PASSO A PASSO ILUSTRADO COM TELAS DO SISTEMA -->
+    <div class="section-title">3. Passo a Passo com Telas do ${infoSis.sigla}</div>
+  `;
+
+  dados.passos.forEach((p, idx) => {
+    const usaTelaReal = Array.isArray(p.imagensTela) && p.imagensTela.length > 0;
+    html += `
+      <div class="step-block">
+        <p class="step-instruction">
+          <strong>Passo ${idx + 1}:</strong> ${p.instrucao}
+        </p>
+
+        ${usaTelaReal ? `
+          <!-- TELAS REAIS DO SISTEMA -->
+          <div class="real-screen-gallery">
+            ${p.imagensTela.map((img, iIdx) => `
+              <div class="real-screen-card">
+                <div class="real-screen-header">
+                  <span>📸 Tela Real do ${infoSis.sigla} — ${p.telaTitulo}${p.imagensTela.length > 1 ? ` (${iIdx + 1}/${p.imagensTela.length})` : ''}</span>
+                  <span class="real-screen-zoom-hint">🔍 Clique para ampliar</span>
+                </div>
+                <div class="real-screen-img-wrap" onclick="abrirLightboxManual('${img.src}', '${(img.legenda || p.telaTitulo).replace(/'/g, "\\'")}')">
+                  <img class="real-screen-img" src="${img.src}" alt="${img.legenda || p.telaTitulo}" loading="lazy">
+                </div>
+                ${img.legenda ? `<div class="real-screen-caption">${img.legenda}</div>` : ''}
+              </div>
+            `).join("")}
+          </div>
+        ` : `
+        <!-- TELA DO SISTEMA -->
+        <div class="sipac-screenshot-frame">
+          <div class="sipac-window-bar">
+            <span>${infoSis.nomeCompleto}</span>
+            <span style="font-weight:normal; font-size:0.75rem;">Usuário: SERVIDOR ATIVO</span>
+          </div>
+          ${infoSis.id === "SUAP" ? `
+            <div class="suap-sidebar-mock">
+              <div class="suap-sidebar-logo">suap<span>IFAL</span></div>
+              <div class="suap-sidebar-search">🔍 Buscar no menu...</div>
+              <div class="suap-menu-item">🏠 Início</div>
+              <div class="suap-menu-item ${manualAtual.includes('-DOC-') ? 'active' : ''}">📁 Documentos/Processos</div>
+              <div class="suap-menu-item ${manualAtual.includes('-ENS-') ? 'active' : ''}">🎓 Ensino</div>
+              <div class="suap-menu-item ${manualAtual.includes('-RH-') ? 'active' : ''}">👥 Gestão de Pessoas</div>
+              <div class="suap-menu-item">🏢 Administração</div>
+            </div>
+          ` : ''}
+          <div class="sipac-menu-crumbs">
+            ${p.crumbs.replace(/>/g, "&gt;")}
+          </div>
+          <div class="sipac-body-content">
+            <div class="sipac-form-header">
+              <span>${p.telaTitulo}</span>
+              ${infoSis.id === "SUAP" ? '<span class="suap-status-pill">Em trâmite</span>' : ''}
+            </div>
+
+            ${p.mensagemSucesso ? `
+              <div class="sipac-msg-success">
+                <span>✅</span> <span>${p.mensagemSucesso}</span>
+              </div>
+            ` : ''}
+
+            <table class="sipac-table-layout">
+              ${p.campos.map(c => `
+                <tr>
+                  <td class="lbl">${c.label} ${c.req ? '<span class="req">*</span>' : ''} :</td>
+                  <td class="fld">
+                    <span class="field-box ${c.valor.length > 30 ? 'long' : ''}">${c.valor}</span>
+                  </td>
+                </tr>
+              `).join("")}
+            </table>
+
+            ${p.tabelaExtra ? `
+              <div style="margin-top:10px;">
+                <strong style="font-size:0.82rem; color:#1c4b75;">${p.tabelaExtra.titulo}</strong>
+                <table class="sipac-grid-table">
+                  <tr>
+                    ${p.tabelaExtra.colunas.map(col => `<th>${col}</th>`).join("")}
+                  </tr>
+                  ${p.tabelaExtra.linhas.map(row => `
+                    <tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>
+                  `).join("")}
+                </table>
+              </div>
+            ` : ''}
+
+            <div class="btn-mock-bar">
+              ${p.botoes.map(btn => {
+                const isPrimary = btn === p.botaoDestaque;
+                const isDanger = btn.includes("Desapensar") || btn.includes("Cancelar") || btn.includes("Remover");
+                const isInfoSuap = infoSis.id === "SUAP" && (btn.includes("Imprimir") || btn.includes("Encaminhar") || btn.includes("Visualizar"));
+                const isSuccess = btn.includes("Imprimir") || btn.includes("Termo");
+                let cls = "btn-mock";
+                if (isPrimary) {
+                  cls = "btn-mock btn-primary";
+                } else if (infoSis.id === "SUAP" && isDanger) {
+                  cls = "btn-mock btn-danger-suap";
+                } else if (isInfoSuap) {
+                  cls = "btn-mock btn-info-suap";
+                } else if (isSuccess) {
+                  cls = "btn-mock btn-success";
+                }
+                return `<button class="${cls}">${btn}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+        `}
+
+        ${p.anotacao ? `
+          <div class="callout-balloon">
+            <span class="icon">💡</span>
+            <div><strong>Dica / Atenção:</strong> ${p.anotacao}</div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  });
+
+  // DOCUMENTOS DE SAÍDA (SE HOUVER)
+  if (dados.documentosSaida && dados.documentosSaida.exibir) {
+    const doc = dados.documentosSaida;
+    html += `
+      <div class="section-title">4. Documentos Finais Emitidos</div>
+      <p class="section-desc">Após a confirmação da rotina, o ${infoSis.sigla} disponibiliza para visualização e impressão imediata os seguintes documentos oficiais:</p>
+
+      ${doc.termo ? `
+        <div class="doc-preview-wrapper">
+          <div class="termo-header">
+            <h4>REPÚBLICA FEDERATIVA DO BRASIL</h4>
+            <h5>MINISTÉRIO DA EDUCAÇÃO — INSTITUTO FEDERAL DE ALAGOAS</h5>
+            <h3>${doc.termo.titulo}</h3>
+          </div>
+
+          <div class="termo-clause">
+            <strong>UNIDADE DETENTORA:</strong> ${doc.termo.unidade}<br>
+            <strong>SERVIDOR RESPONSÁVEL (CHEFIA):</strong> ${doc.termo.responsavel}
+          </div>
+
+          <div class="termo-clause">
+            ${doc.termo.texto}
+          </div>
+
+          <table class="termo-table">
+            <thead>
+              <tr style="background:#eee;">
+                <th>Tombamento</th>
+                <th>Especificação / Descrição do Bem</th>
+                <th>Estado</th>
+                <th>Localização</th>
+                <th>Valor Contábil</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${doc.termo.itens.map(it => `
+                <tr>
+                  <td><b>${it[0]}</b></td>
+                  <td>${it[1]}</td>
+                  <td>${it[2]}</td>
+                  <td>${it[3]}</td>
+                  <td>${it[4]}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+
+          <div class="termo-signatures">
+            <div>
+              <div class="signature-line">
+                <b>${doc.termo.responsavel}</b><br>
+                Responsável pela Carga Patrimonial
+              </div>
+            </div>
+            <div>
+              <div class="signature-line">
+                <b>COORDENADOR DE PATRIMÔNIO</b><br>
+                DGP / PROAD / IFAL
+              </div>
+            </div>
+          </div>
+        </div>
+      ` : ''}
+
+      ${doc.etiqueta ? `
+        <div style="margin-top:20px; text-align:center;">
+          <h4 style="font-size:0.9rem; color:#1c4b75; margin-bottom:6px;">Modelo da Etiqueta Patrimonial Impressa</h4>
+          <div class="barcode-tag-container">
+            <div class="tag-inst">${doc.etiqueta.inst}</div>
+            <div class="tag-number">${doc.etiqueta.tombo}</div>
+            <div class="tag-barcode-lines"></div>
+            <div class="tag-desc">${doc.etiqueta.desc}</div>
+          </div>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  // RODAPÉ DO MANUAL
+  html += `
+    <div class="sheet-footer">
+      <div><strong>Documento Oficial:</strong> ${infoSis.sigla} IFAL • ${dados.tituloDoc || 'Manual Operacional'}</div>
+      <div>Página 1 de 1 • Guia Operacional Institucional</div>
+    </div>
+  `;
+
+  container.innerHTML = html;
+}
+
+function abrirLightboxManual(src, legenda) {
+  let lb = document.getElementById("imgLightboxManual");
+  if (!lb) {
+    lb = document.createElement("div");
+    lb.id = "imgLightboxManual";
+    lb.className = "img-lightbox";
+    lb.innerHTML = `<img id="imgLightboxManualPic" src="" alt=""><div id="imgLightboxManualCap" class="img-lightbox-caption"></div>`;
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    document.body.appendChild(lb);
+  }
+  document.getElementById("imgLightboxManualPic").src = src;
+  document.getElementById("imgLightboxManualCap").textContent = `${legenda} (clique em qualquer lugar para fechar)`;
+  lb.classList.add("open");
+}
+
+function trocarManual(codigo) {
+  manualAtual = codigo;
+  renderizarManual();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const tut = urlParams.get("tut");
+  if (tut && MANUAIS[tut]) {
+    manualAtual = tut;
+  }
+  renderizarManual();
+});
+</script>
+
+</body>
+</html>

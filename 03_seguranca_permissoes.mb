@@ -1,0 +1,60 @@
+# 03 — Segurança, Perfis & Permissões de Acesso (SIPAC / IFAL)
+
+> **Guia do Arquivo para o Desenvolvedor e a IA:**
+> - **Papel & Responsabilidade:** Documenta a estrutura de perfis de usuário, papéis de segurança e matriz de autorizações do SIPAC no IFAL.
+> - **Conteúdo Abordado:** Perfis do sistema, alçadas de aprovação, política de privacidade e restrição de acesso a processos.
+> - **Como Incluir ou Alterar Critérios:** Adicione novos papéis de usuário e permissões mapeadas por módulo.
+> - **O que NÃO deve ser incluído aqui:** Credenciais reais, senhas de usuários ou tokens institucionais.
+
+---
+
+## 1. Níveis de Acesso Globais no SIPAC
+
+O SIPAC adota uma segmentação por perfil institucional:
+
+1. **Servidor Ativo (Portal do Servidor):**
+   - Perfil base atribuído a qualquer servidor ativo (docente ou técnico-administrativo) do IFAL.
+   - Permite consultar seus processos, solicitar materiais ao almoxarifado, solicitar reserva de veículo, emitir guias e atestar notas fiscais quando designado.
+2. **Colaborador Externo Autorizado:**
+   - Usuário sem vínculo efetivo (estagiários, bolsistas, residentes ou prestadores de apoio administrativo) formalmente cadastrado e autorizado por um servidor ativo.
+   - Atua sob delegação expressa, com escopo restrito de preenchimento ou consulta, cabendo ao servidor ativo responsável a validação, assinatura ou chancela final dos atos.
+3. **Chefia Imediata / Autorizador de Unidade:**
+   - Servidor com função gratificada (FG/CD) ou delegação formal de competência.
+   - Responsável por autorizar previamente requisições de compra, diárias/passagens, materiais e veículos de sua unidade antes do envio ao setor gestor.
+4. **Operador Setorial:**
+   - Servidores lotados nos setores específicos com permissões avançadas de execução:
+     - Gestor de Almoxarifado
+     - Gestor de Patrimônio
+     - Agente de Transporte / Chefe de Frota
+     - Pregoeiro / Agente de Contratação
+     - Fiscal / Gestor de Contratos
+     - Liquidante / Setor Financeiro
+5. **Administrador de Módulo / DTI:**
+   - Permissão para cadastrar parâmetros, conceder papéis, fechar e abrir exercícios contábeis.
+
+---
+
+## 2. Matriz de Perfis por Módulo
+
+| Módulo | Perfil Solicitante | Perfil Autorizador | Perfil Operador / Gestor |
+| :--- | :--- | :--- | :--- |
+| **Almoxarifado** | Servidor Requisitante | Chefia da Unidade | Almoxarife / Gestor de Almoxarifado |
+| **Catálogo de Materiais** | Servidor Solicitante | - | Cadastrador de Materiais / DTI |
+| **Compras de Materiais** | Servidor da Unidade | Diretor de Campus / Pró-Reitor | Comprador / Equipe de Compras |
+| **Licitação** | Equipe de Apoio / ETP | Autoridade Competente | Agente de Contratação / Pregoeiro |
+| **Registro de Preço** | Unidade Participante | Gestor de Compras | Gerenciador da Ata |
+| **Contratos** | Fiscal Técnico / Administrativo | Ordenador de Despesas | Gestor de Contratos |
+| **Liquidação de Despesa** | Fiscal Atestador | Ordenador de Despesas | Setor de Contabilidade / Liquidação |
+| **Orçamento** | Unidade Executora | Pró-Reitor de Adm. / Reitor | Gestor Orçamentário / PROAD |
+| **Patrimônio Móvel** | Servidor Detentor da Carga | Chefia Setorial | Agente de Patrimônio / Tombamento |
+| **Protocolo** | Servidor Criador | Chefia Setorial | Protocolista / Arquivo Geral |
+| **Transporte** | Servidor Requisitante | Chefia Imediata | Gestor de Transporte / Motorista |
+
+---
+
+## 3. Segurança da Informação e Privacidade (LGPD)
+- **Níveis de Sigilo Processual no Protocolo:**
+  - *Público:* Acesso irrestrito no portal público.
+  - *Restrito:* Acesso permitido apenas a servidores de unidades por onde o processo tramita (base legal de restrição obrigatória).
+  - *Sigiloso:* Acesso restrito a servidores expressamente cadastrados na comissão/rito processual.
+- **Auditoria de Operações:** Toda movimentação, despacho, autorização ou estorno grava data/hora e matrícula do operador no log do banco de dados do SIPAC.

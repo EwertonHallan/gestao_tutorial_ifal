@@ -1,0 +1,13 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Backup archives
+*.rar
+*.zip
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini

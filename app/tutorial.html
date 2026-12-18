@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Telas & Banco de Dados — SIPAC IFAL</title>
+  <style>
+    :root {
+      --sipac-blue: #1c4b75;
+      --sipac-blue-light: #2c689c;
+      --sipac-header-bg: #e6eef6;
+      --sipac-border: #b8c9d9;
+      --sipac-label-bg: #edf2f7;
+      --ifal-green: #1b5e20;
+      --highlight: #fff9c4;
+      --accent-orange: #e65100;
+      --db-purple: #4a148c;
+      --db-purple-light: #7b1fa2;
+      --db-bg: #f3e5f5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f1f4f7;
+      color: #333;
+      padding: 15px;
+    }
+
+    /* Barra Superior de Controle */
+    .top-bar {
+      background: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .top-bar .title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-btn {
+      background: #e0e0e0;
+      color: #333;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover { background: #bdbdbd; }
+
+    .select-tutorial {
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      outline: none;
+      max-width: 380px;
+    }
+
+    /* Seletor de Modo (Telas vs Banco) */
+    .mode-switch-group {
+      display: flex;
+      background: #e0e0e0;
+      border-radius: 20px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 16px;
+      border-radius: 18px;
+      font-size: 0.84rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #555;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: var(--sipac-blue);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    .mode-btn.active.db-mode {
+      color: var(--db-purple);
+      background: #fff;
+    }
+
+    /* Layout Principal */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 15px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Estilização da Tela SIPAC */
+    .sipac-window {
+      background: #fff;
+      border: 1px solid var(--sipac-border);
+      border-radius: 4px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    .sipac-header {
+      background: linear-gradient(to bottom, #2b5982 0%, #1c4b75 100%);
+      color: #fff;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sipac-header .sys-name { font-weight: bold; font-size: 0.95rem; }
+    .sipac-header .sub-info { font-size: 0.8rem; color: #cfe2f3; }
+
+    .sipac-breadcrumbs {
+      background: #f7f9fa;
+      border-bottom: 1px solid #e1e7ec;
+      padding: 8px 15px;
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    .sipac-breadcrumbs strong { color: var(--sipac-blue); }
+
+    /* Stepper de Passos */
+    .step-nav {
+      background: #fff;
+      padding: 10px 15px;
+      border-bottom: 1px solid #e1e7ec;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .step-buttons-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .step-btn {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border: 1px solid #ccc;
+      background: #fafafa;
+      border-radius: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .step-btn.active {
+      background: var(--sipac-blue);
+      color: #fff;
+      border-color: var(--sipac-blue);
+      font-weight: bold;
+    }
+
+    .step-btn .badge {
+      background: rgba(0,0,0,0.15);
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+    }
+
+    .step-btn.active .badge { background: #fff; color: var(--sipac-blue); }
+
+    .toggle-db-badges {
+      font-size: 0.8rem;
+      color: #4a148c;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      background: #f3e5f5;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid #e1bee7;
+    }
+
+    /* Formulário Simulador SIPAC */
+    .sipac-content { padding: 18px; }
+
+    .screen-title {
+      font-size: 1.05rem;
+      color: var(--sipac-blue);
+      border-bottom: 2px solid var(--sipac-blue);
+      padding-bottom: 6px;
+      margin-bottom: 15px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .table-form { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+    .table-form tr { border-bottom: 1px solid #eee; }
+
+    .table-form td.label {
+      width: 28%;
+      padding: 8px 10px;
+      background-color: var(--sipac-label-bg);
+      text-align: right;
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: #444;
+      vertical-align: middle;
+    }
+
+    .table-form td.label .required { color: #d32f2f; margin-left: 2px; }
+    .table-form td.input-cell { padding: 8px 12px; background-color: #fff; }
+
+    .sim-input, .sim-select, .sim-textarea {
+      width: 100%;
+      max-width: 480px;
+      padding: 6px 8px;
+      border: 1px solid #a6b9cc;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      background: #fdfdfd;
+      color: #111;
+      font-family: inherit;
+    }
+
+    .sim-input.sim-filled { background-color: #f7fafc; font-weight: 500; color: #1a365d; }
+
+    .helper-text { font-size: 0.75rem; color: #666; margin-top: 3px; display: block; }
+
+    .db-column-badge {
+      display: inline-block;
+      margin-top: 4px;
+      background: #ede7f6;
+      color: #4a148c;
+      border: 1px solid #d1c4e9;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .form-buttons {
+      text-align: center;
+      padding: 12px;
+      background: #f4f6f9;
+      border-top: 1px solid #e1e7ec;
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .sipac-btn {
+      padding: 6px 16px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      border-radius: 3px;
+      cursor: pointer;
+      border: 1px solid #7c93ab;
+      background: linear-gradient(to bottom, #ffffff 0%, #e2e8ee 100%);
+      color: #2c4966;
+    }
+
+    .sipac-btn.primary {
+      background: linear-gradient(to bottom, #3b74a3 0%, #1f4f78 100%);
+      border-color: #1a4266;
+      color: #fff;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .data-table th { background: #255885; color: #fff; padding: 6px 8px; text-align: left; }
+    .data-table td { padding: 6px 8px; border-bottom: 1px solid #ddd; }
+    .data-table tr:nth-child(even) { background-color: #f8fbfd; }
+
+    /* Painel Lateral */
+    .guide-panel {
+      background: #fff;
+      border-radius: 6px;
+      border: 1px solid #d0dbe5;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+      padding: 16px;
+    }
+
+    .guide-panel h3 { font-size: 1rem; color: var(--ifal-green); margin-bottom: 8px; }
+
+    .guide-box {
+      background: #e8f5e9;
+      border-left: 4px solid var(--ifal-green);
+      padding: 10px 12px;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      color: #1b5e20;
+    }
+
+    .field-guide-card {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+
+    .field-guide-card .title { font-weight: bold; color: var(--sipac-blue); margin-bottom: 4px; }
+    .field-guide-card .example {
+      color: #0d47a1;
+      background: #e3f2fd;
+      padding: 2px 6px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-top: 4px;
+      font-family: monospace;
+    }
+
+    .alert-card {
+      background: #fff3e0;
+      border-left: 4px solid #ff9800;
+      padding: 10px;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.82rem;
+      color: #e65100;
+      margin-top: 15px;
+    }
+
+    /* MODO BANCO DE DADOS */
+    .db-view-container {
+      display: none;
+      padding: 20px;
+      background: #fff;
+    }
+
+    .db-header {
+      background: #4a148c;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .db-tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+
+    .table-card {
+      border: 1px solid #d1c4e9;
+      border-radius: 6px;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .table-card-header {
+      background: #ede7f6;
+      border-bottom: 2px solid #7b1fa2;
+      padding: 8px 12px;
+      font-weight: bold;
+      color: #4a148c;
+      font-family: Consolas, monospace;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .table-columns-list {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-family: Consolas, monospace;
+    }
+
+    .col-row {
+      padding: 4px 0;
+      border-bottom: 1px dashed #eee;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .col-pk { color: #d81b60; font-weight: bold; }
+    .col-fk { color: #0288d1; font-weight: bold; }
+    .col-type { color: #757575; font-size: 0.75rem; }
+
+    .mapping-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.84rem;
+    }
+
+    .mapping-table th {
+      background: #4a148c;
+      color: #fff;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .mapping-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .mapping-table tr:hover { background-color: #f3e5f5; }
+
+    /* ================= TEMA OFICIAL SUAP (Design System SUAP IFAL) ================= */
+    body.theme-suap .sipac-window {
+      border: 1px solid #c9dcd8;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    body.theme-suap .sipac-header {
+      background: #094E45;
+      border-bottom: 3px solid #00E5C7;
+      color: #ffffff;
+    }
+    body.theme-suap .sipac-breadcrumbs {
+      background: #f4f9f8;
+      color: #094E45;
+      border-bottom: 1px solid #dcebe8;
+      font-weight: 600;
+    }
+    body.theme-suap .step-btn.active {
+      background: #097164;
+      border-color: #094E45;
+      color: #ffffff;
+    }
+    body.theme-suap .screen-title {
+      background: #097164;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 5px;
+      border-bottom: none;
+    }
+    body.theme-suap .screen-title span:last-child {
+      background: #CCFFD6;
+      border: 1px solid #2AD544;
+      color: #064014 !important;
+      border-radius: 25px;
+      padding: 2px 10px;
+      font-weight: bold !important;
+      font-size: 0.75rem !important;
+    }
+    body.theme-suap .table-form td.label {
+      background: #f4f9f8;
+      color: #094E45;
+      border-color: #dcebe8;
+    }
+    body.theme-suap .data-table th {
+      background: #097164;
+      color: #ffffff;
+    }
+    body.theme-suap .sipac-btn {
+      border-radius: 25px;
+      padding: 7px 18px;
+      font-weight: 600;
+      border: none;
+      background: #D9D9D9;
+      color: #1A1A1A;
+    }
+    body.theme-suap .sipac-btn.primary {
+      background: #1FAD34;
+      color: #ffffff;
+    }
+    body.theme-suap .sipac-btn.danger-suap {
+      background: #C20A0A;
+      color: #ffffff;
+    }
+    body.theme-suap .guide-panel h3 {
+      color: #094E45;
+    }
+    body.theme-suap .guide-box {
+      background: #eef8f6;
+      border-left-color: #094E45;
+      color: #094E45;
+    }
+    body.theme-suap .field-guide-card .title {
+      color: #097164;
+    }
+
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      .top-bar, .step-nav, .form-buttons, .back-btn, select, .mode-switch-group, .real-screen-zoom-hint, .img-lightbox { display: none !important; }
+      .workspace-grid { display: block !important; }
+      .sipac-window { border: 1px solid #aaa !important; box-shadow: none !important; margin-bottom: 20px; page-break-inside: avoid; }
+      .guide-panel { border: 1px solid #aaa !important; box-shadow: none !important; page-break-inside: avoid; }
+    }
+
+    /* CAPTURAS REAIS DO SISTEMA NO SIMULADOR */
+    .real-screen-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .real-screen-card {
+      background: #ffffff;
+      border: 1px solid #b8c9d9;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(28, 75, 117, 0.1);
+    }
+
+    .real-screen-bar {
+      background: #edf2f7;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: #1c4b75;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .real-screen-zoom-hint {
+      font-weight: normal;
+      font-size: 0.72rem;
+      color: #475569;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .real-screen-img-wrap {
+      padding: 8px;
+      background: #f8fafc;
+      text-align: center;
+      cursor: zoom-in;
+    }
+
+    .real-screen-img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border: 1px solid #d5dde5;
+      border-radius: 3px;
+    }
+
+    .real-screen-caption {
+      background: #f1f5f9;
+      border-top: 1px solid #dce4ec;
+      padding: 7px 10px;
+      font-size: 0.79rem;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    .img-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.88);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      cursor: zoom-out;
+    }
+
+    .img-lightbox.open {
+      display: flex;
+    }
+
+    .img-lightbox img {
+      max-width: 95vw;
+      max-height: 85vh;
+      border-radius: 6px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+      background: #fff;
+    }
+
+    .img-lightbox-caption {
+      color: #f8fafc;
+      font-size: 0.9rem;
+      text-align: center;
+      max-width: 900px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="title-group">
+    <a href="index.html" class="back-btn" id="btnVoltarBusca">&larr; Voltar para a Busca</a>
+    <div>
+      <span style="font-size:0.78rem; color:#666; font-weight:bold;" id="topInteractiveBadge">GUIA INTERATIVO SIPAC IFAL</span>
+      <h2 style="font-size:1.15rem; color:#1c4b75;" id="topTutorialTitle">TUT-PAT-01 — Tombamento Manual de Bens</h2>
+    </div>
+  </div>
+
+  <div class="mode-switch-group">
+    <a class="mode-btn" id="btnModoManual" href="manual.html?tut=TUT-PAT-01" style="text-decoration:none;">
+      📖 Manual (Roteiro Oficial)
+    </a>
+    <button class="mode-btn active" id="btnModoTela" onclick="alternarModo('tela')">
+      🖥️ Telas do SIPAC
+    </button>
+    <button class="mode-btn" id="btnModoBanco" onclick="alternarModo('banco')">
+      🗄️ Tabelas do Banco (DER)
+    </button>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:8px;">
+        <select id="tutorialSelect" class="select-tutorial" onchange="mudarTutorial(this.value)">
+      <optgroup label="Patrimônio Móvel">
+        <option value="TUT-PAT-01">TUT-PAT-01: Tombamento Manual (Outros Tipos de Entrada)</option>
+        <option value="TUT-PAT-02">TUT-PAT-02: Transferência de Bens Móveis</option>
+        <option value="TUT-PAT-03">TUT-PAT-03: Consulta Geral e Inventário</option>
+        <option value="TUT-PAT-04">TUT-PAT-04: Cancelamento de Tombamento</option>
+        <option value="TUT-PAT-05">TUT-PAT-05: Reativação de Tombamento</option>
+        <option value="TUT-PAT-06">TUT-PAT-06: Termo de Acautelamento (Uso Externo)</option>
+        <option value="TUT-PAT-07">TUT-PAT-07: Cadastro e Listagem da Comissão de Inventário</option>
+        <option value="TUT-PAT-08">TUT-PAT-08: Levantamento Patrimonial (Lançamento por Sala)</option>
+        <option value="TUT-PAT-09">TUT-PAT-09: Processamento do Levantamento Patrimonial</option>
+        <option value="TUT-PAT-10">TUT-PAT-10: Relatórios do Levantamento Patrimonial</option>
+        <option value="TUT-PAT-11">TUT-PAT-11: RMB Sintético/Analítico e Fluxo Contábil</option>
+        <option value="TUT-PAT-12">TUT-PAT-12: Ajuste de Responsável pela Localidade (Inventário)</option>
+      </optgroup>
+      <optgroup label="Transportes">
+        <option value="TUT-TRA-01">TUT-TRA-01: Cadastro de Frota e Motoristas</option>
+        <option value="TUT-TRA-02">TUT-TRA-02: Solicitação de Reserva de Veículo Institucional</option>
+        <option value="TUT-TRA-03">TUT-TRA-03: Atendimento e Autorização de Reserva de Veículo</option>
+        <option value="TUT-TRA-04">TUT-TRA-04: Registro de Saída e Retorno de Veículos</option>
+        <option value="TUT-TRA-05">TUT-TRA-05: Cadastro e Gestão de Multas de Trânsito</option>
+        <option value="TUT-TRA-06">TUT-TRA-06: Gestão de Abastecimento de Veículos</option>
+        <option value="TUT-TRA-07">TUT-TRA-07: Gestão de Gastos e Manutenção da Frota</option>
+      </optgroup>
+      <optgroup label="Catálogo de Materiais">
+        <option value="TUT-CAT-01">TUT-CAT-01: Consulta e Solicitação de Cadastro de Material (CATMAT)</option>
+      </optgroup>
+      <optgroup label="Almoxarifado">
+        <option value="TUT-ALM-01">TUT-ALM-01: Requisição de Material de Consumo ao Almoxarifado</option>
+        <option value="TUT-ALM-02">TUT-ALM-02: Atendimento de Requisições e Baixa de Estoque</option>
+        <option value="TUT-ALM-03">TUT-ALM-03: Entrada de Materiais por Nota Fiscal e Estoque</option>
+      </optgroup>
+        <optgroup label="Protocolo">
+          <option value="TUT-PRO-01">TUT-PRO-01: Autuação e Cadastro de Processo Eletrônico</option>
+          <option value="TUT-PRO-02">TUT-PRO-02: Tramitação, Juntada e Despacho de Processos</option>
+        </optgroup>
+        <optgroup label="Orçamento">
+          <option value="TUT-ORC-01">TUT-ORC-01: Consulta de Dotação Orçamentária e Saldos</option>
+          <option value="TUT-ORC-02">TUT-ORC-02: Descentralização de Crédito e Remanejamento</option>
+        </optgroup>
+        <optgroup label="Liquidação de Despesas">
+          <option value="TUT-LIQ-01">TUT-LIQ-01: Atesto de Nota Fiscal e Conformidade de Documentos</option>
+          <option value="TUT-LIQ-02">TUT-LIQ-02: Liquidação de Despesa e Vinculação à Ordem Bancária</option>
+        </optgroup>
+        <optgroup label="Compras de Materiais">
+          <option value="TUT-CMP-01">TUT-CMP-01: Cadastro de Requisição de Compra</option>
+          <option value="TUT-CMP-02">TUT-CMP-02: Consolidação de Compras e Montagem de Pacotes</option>
+        </optgroup>
+        <optgroup label="Licitação">
+          <option value="TUT-LIC-01">TUT-LIC-01: Formalização de Processo Licitatório (Lei 14.133/2021)</option>
+          <option value="TUT-LIC-02">TUT-LIC-02: Julgamento de Propostas, Habilitação e Homologação</option>
+        </optgroup>
+        <optgroup label="Registro de Preço">
+          <option value="TUT-ARP-01">TUT-ARP-01: Adesão à Ata de Registro de Preços (Carona / Participante)</option>
+          <option value="TUT-ARP-02">TUT-ARP-02: Controle de Saldos e Remanejamento de Ata de Registro de Preços</option>
+        </optgroup>
+        <optgroup label="Contratos">
+          <option value="TUT-CON-01">TUT-CON-01: Cadastro e Formalização de Contrato Administrativo</option>
+          <option value="TUT-CON-02">TUT-CON-02: Cadastro de Termo Aditivo e Apostilamento</option>
+        </optgroup>
+        <optgroup label="SIGAdmin — Gestão de Unidades">
+          <option value="TUT-ADM-01">TUT-ADM-01: Adicionar e Remover Unidades Extras ao Usuário</option>
+          <option value="TUT-ADM-02">TUT-ADM-02: Designação e Cadastro de Responsável por Unidade (Chefia e Direção)</option>
+        </optgroup>
+        <optgroup label="SIGAdmin — Permissões e Perfis de Acesso">
+          <option value="TUT-PRF-01">TUT-PRF-01: Concessão e Gestão de Permissões e Papéis de Acesso a Usuários</option>
+          <option value="TUT-PRF-02">TUT-PRF-02: Permissão de Acesso aos Sistemas (Concessão e Bloqueio Global / GRANT & REVOKE)</option>
+        </optgroup>
+        <optgroup label="SUAP — Ensino">
+          <option value="TUT-ENS-01">TUT-ENS-01: Diário Eletrônico (Aulas, Frequência e Notas)</option>
+        </optgroup>
+        <optgroup label="SUAP — Documentos e Processos Eletrônicos">
+          <option value="TUT-DOC-01">TUT-DOC-01: Processos Eletrônicos (Autuação e Tramitação)</option>
+          <option value="TUT-DOC-02">TUT-DOC-02: Apensamento de Processos, Regras e Emissão de PDF</option>
+          <option value="TUT-DOC-03">TUT-DOC-03: Anexação de Processos, Embasamento e Emissão de PDF</option>
+        </optgroup>
+        <optgroup label="SUAP — Gestão de Pessoas">
+          <option value="TUT-RH-01">TUT-RH-01: Registro e Acompanhamento de Ponto Eletrônico</option>
+          <option value="TUT-RH-02">TUT-RH-02: Progressão Funcional por Desempenho (TAE) — Requerimento e Tramitação para CGP</option>
+        </optgroup>
+    </select>
+    <button onclick="window.print()" class="sipac-btn" style="background:#2e7d32; color:#fff; border-color:#1b5e20;">
+      🖨️ PDF
+    </button>
+  </div>
+</div>
+
+<!-- ================= VISÃO 1: TELAS DO SISTEMA ================= -->
+<div id="visaoTela" class="workspace-grid">
+  <div class="sipac-window">
+    <div class="sipac-header">
+      <div class="sys-name" id="simSysName">SIPAC — Sistema Integrado de Patrimônio, Administração e Contratos • IFAL</div>
+      <div class="sub-info" id="simSubInfo">Usuário: SERVIDOR ATIVO (IFAL) | Perfil: Gestor Patrimonial</div>
+    </div>
+    
+    <div class="sipac-breadcrumbs" id="sipacBreadcrumbs">
+      SIPAC &gt; Módulos &gt; Patrimônio Móvel &gt; Bens &gt; Tombamento &gt; <strong>Tombar Bens por Outros Tipos de Entrada</strong>
+    </div>
+
+    <div class="step-nav">
+      <div class="step-buttons-wrap" id="stepNav"></div>
+      <label class="toggle-db-badges" id="lblToggleDbBadges">
+        <input type="checkbox" id="chkShowDbBadges" checked onchange="toggleBadges(this.checked)">
+        <span>💾 Mostrar Tabelas/Colunas nos Campos</span>
+      </label>
+    </div>
+
+    <div class="sipac-content" id="sipacScreenContent"></div>
+    <div class="form-buttons" id="sipacActionButtons"></div>
+  </div>
+
+  <div class="guide-panel">
+    <h3>💡 Guia Didático de Preenchimento</h3>
+    <div class="guide-box" id="guideIntro">
+      Preencha os campos simulados na tela à esquerda. As etiquetas roxas indicam onde o dado é salvo fisicamente no PostgreSQL do SIPAC.
+    </div>
+
+    <div id="fieldGuidesList"></div>
+
+    <div class="alert-card" id="guideAlert">
+      <b>⚠️ Erro Comum a Evitar:</b><br>
+      <span id="alertText">Confira sempre o número do processo SIPAC antes de continuar.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VISÃO 2: BANCO DE DADOS & RELACIONAMENTOS ================= -->
+<div id="visaoBanco" class="sipac-window db-view-container">
+  <div class="db-header">
+    <div>
+      <h3 style="font-size:1.15rem; margin-bottom:3px;">🗄️ Estrutura Relacional do Banco de Dados — Módulo Patrimônio</h3>
+      <p style="font-size:0.84rem; color:#e1bee7;">Mapeamento estrutural das tabelas e chaves com base em <a href="../Banco/diagrama - patrimonio.png" target="_blank" style="color:#fff; text-decoration:underline;">diagrama - patrimonio.png</a></p>
+    </div>
+    <a href="../Banco/diagrama - patrimonio.png" target="_blank" class="sipac-btn" style="background:#fff; color:#4a148c; border:none; text-decoration:none;">
+      🖼️ Ver Diagrama Oficial (.png)
+    </a>
+  </div>
+
+  <h4 style="color:#4a148c; margin-bottom:12px; font-size:1rem; border-left:4px solid #7b1fa2; padding-left:8px;">
+    1. Tabelas Diretamente Afetadas no TUT-PAT-01 (Tombamento Manual)
+  </h4>
+
+  <div class="db-tables-grid">
+    <div class="table-card" style="border: 2px solid #7b1fa2;">
+      <div class="table-card-header" style="background:#4a148c; color:#fff;">
+        <span>patrimonio.bem</span>
+        <span style="font-size:0.75rem; background:#ba68c8; color:#fff; padding:1px 6px; border-radius:10px;">TABELA CENTRAL</span>
+      </div>
+      <div class="table-columns-list">
+        <div class="col-row"><span class="col-pk">🔑 id_bem</span> <span class="col-type">BIGINT (PK)</span></div>
+        <div class="col-row"><span>num_tombamento</span> <span class="col-type">VARCHAR(20) [10 dígitos]</span></div>
+        <div class="col-row"><span>denominacao</span> <span class="col-type">VARCHAR</span></div>
+        <div class="col-row"><span>especificacao</span> <span class="col-type">TEXT</span></div>
+        <div class="col-row"><span>valor</span> <span class="col-type">NUMERIC(15,2)</span></div>
+        <div class="col-row"><span>valor_atual</span> <span class="col-type">NUMERIC(15,2)</span></div>
+        <div class="col-row"><span>data_tombamento</span> <span class="col-type">DATE</span></div>
+        <div class="col-row"><span class="col-fk">🔗 id_tipo_entrada</span> <span class="col-type">FK -> tipo_entrada_bem</span></div>
+        <div class="col-row"><span class="col-fk">🔗 id_termo_responsabilidade</span> <span class="col-type">FK -> termo_responsabilidade</span></div>
+        <div class="col-row"><span class="col-fk">🔗 id_local</span> <span class="col-type">FK -> local_bem</span></div>
+        <div class="col-row"><span class="col-fk">🔗 id_fornecedor / id_doador</span> <span class="col-type">FK -> doador</span></div>
+        <div class="col-row"><span class="col-fk">🔗 id_material</span> <span class="col-type">FK -> catalogo.material</span></div>
+        <div class="col-row"><span>numero_serie</span> <span class="col-type">VARCHAR</span></div>
+        <div class="col-row"><span class="col-fk">🔗 id_estado_conservacao</span> <span class="col-type">FK -> estado_conservacao</span></div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-header">
+        <span>tipo_entrada_bem</span>
+        <span style="font-size:0.72rem; color:#666;">DOMÍNIO</span>
+      </div>
+      <div class="table-columns-list">
+        <div class="col-row"><span class="col-pk">🔑 id_tipo_entrada</span> <span class="col-type">BIGINT (PK)</span></div>
+        <div class="col-row"><span>denominacao</span> <span class="col-type">VARCHAR (Doação, Cessão...)</span></div>
+        <div class="col-row"><span>ativo</span> <span class="col-type">BOOLEAN</span></div>
+      </div>
+      <div style="background:#faf5fb; padding:8px; font-size:0.75rem; color:#4a148c; border-top:1px dashed #e1bee7;">
+        <b>Regra:</b> Alimenta o campo seletor "Tipo de Entrada" da tela do SIPAC.
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-header">
+        <span>termo_responsabilidade</span>
+        <span style="font-size:0.72rem; color:#666;">CARGA / CHEFIA</span>
+      </div>
+      <div class="table-columns-list">
+        <div class="col-row"><span class="col-pk">🔑 id_termo_responsabilidade</span> <span class="col-type">BIGINT (PK)</span></div>
+        <div class="col-row"><span>numero</span> <span class="col-type">INTEGER</span></div>
+        <div class="col-row"><span>ano</span> <span class="col-type">INTEGER (ex: 2026)</span></div>
+        <div class="col-row"><span class="col-fk">🔗 id_unidade_responsavel</span> <span class="col-type">FK -> comum.unidade</span></div>
+        <div class="col-row"><span class="col-fk">🔗 id_servidor_responsavel</span> <span class="col-type">FK -> rh.servidor</span></div>
+        <div class="col-row"><span>data_cadastro</span> <span class="col-type">TIMESTAMP</span></div>
+      </div>
+      <div style="background:#faf5fb; padding:8px; font-size:0.75rem; color:#4a148c; border-top:1px dashed #e1bee7;">
+        <b>Regra:</b> Gerado automaticamente ao confirmar o tombamento e emitir a minuta.
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-card-header">
+        <span>local_bem</span>
+        <span style="font-size:0.72rem; color:#666;">LOCALIZAÇÃO</span>
+      </div>
+      <div class="table-columns-list">
+        <div class="col-row"><span class="col-pk">🔑 id_local</span> <span class="col-type">BIGINT (PK)</span></div>
+        <div class="col-row"><span>denominacao</span> <span class="col-type">VARCHAR (Nome da Sala)</span></div>
+        <div class="col-row"><span>codigo</span> <span class="col-type">VARCHAR</span></div>
+        <div class="col-row"><span class="col-fk">🔗 id_unidade</span> <span class="col-type">FK -> comum.unidade</span></div>
+      </div>
+      <div style="background:#faf5fb; padding:8px; font-size:0.75rem; color:#4a148c; border-top:1px dashed #e1bee7;">
+        <b>Regra:</b> Armazena a sala física informada no Passo 3.
+      </div>
+    </div>
+  </div>
+
+  <h4 style="color:#4a148c; margin-bottom:12px; font-size:1rem; border-left:4px solid #7b1fa2; padding-left:8px;">
+    2. Matriz De-Para: Onde cada campo da tela é gravado no Banco de Dados
+  </h4>
+
+  <table class="mapping-table">
+    <thead>
+      <tr>
+        <th>Passo / Tela</th>
+        <th>Campo no Formulário (O que o usuário vê)</th>
+        <th>Tabela no PostgreSQL</th>
+        <th>Coluna Física</th>
+        <th>Tipo de Dado</th>
+        <th>Regra de Negócio / Integridade</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Passo 1</b></td>
+        <td><b>Tipo de Entrada</b></td>
+        <td><code>patrimonio.bem</code></td>
+        <td><code style="color:#0288d1; font-weight:bold;">id_tipo_entrada</code></td>
+        <td>BIGINT (FK)</td>
+        <td>Vincula à tabela <code>tipo_entrada_bem</code> (Doação, Cessão, etc.)</td>
+      </tr>
+      <tr>
+        <td><b>Passo 1</b></td>
+        <td><b>Número do Processo</b></td>
+        <td><code>patrimonio.bem</code></td>
+        <td><code>ano_doc_discarv / processo</code></td>
+        <td>VARCHAR</td>
+        <td>Número formal do processo eletrônico no SIPAC</td>
+      </tr>
+      <tr>
+        <td><b>Passo 1</b></td>
+        <td><b>Fornecedor / Doador</b></td>
+        <td><code>patrimonio.bem</code></td>
+        <td><code style="color:#0288d1; font-weight:bold;">id_doador / id_fornecedor</code></td>
+        <td>BIGINT (FK)</td>
+        <td>CNPJ/CPF cadastrado na tabela de doadores/fornecedores</td>
+      </tr>
+      <tr>
+        <td><b>Passo 1</b></td>
+        <td><b>Data da Entrada</b></td>
+        <td><code>patrimonio.bem</code></td>
+        <td><code>data_tombamento</code></td>
+        <td>DATE</td>
+        <td>Data contábil de ingresso do patrimônio no IFAL</td>
+      </tr>
+      <tr>
+        <td><b>Passo 1</b></td>
+        <td><b>Valor Total da Entrada</b></td>
+        <td><code>patrimonio.bem</code></td>
+        <td><code>valor</code></td>
+        <td>NUMERIC(15,2)</td>
+        <td>Valor contábil avaliado que alimentará as Entradas do RMB</td>
+      </tr>
+      <tr>
+        <td><b>Passo 2</b></td>
+        <td><b>Grupo de Material</b></td>
+        <td><code>patrimonio.bem</code></td>
+        <td><code style="color:#0288d1; font-weight:bold;">id_material</code></td>
+        <td>BIGINT (FK)</td>
+        <td>Classificação da conta contábil (CATMAT)</td>
+      </tr>
+      <tr>
+        <td><b>Passo 2</b></td>
+        <td><b>Denominação do Bem</b></td>
+        <td><code>patrimonio.bem</code></td>
+        <td><code>denominacao</code></td>
+        <td>VARCHAR</td>
+        <td>Nome oficial do item que sai impresso no Termo e na Etiqueta</td>
+      </tr>
+      <tr>
+        <td><b>Passo 2</b></td>
+        <td><b>Estado de Conservação</b></td>
+        <td><code>patrimonio.bem</code></td>
+        <td><code style="color:#0288d1; font-weight:bold;">id_estado_conservacao</code></td>
+        <td>BIGINT (FK)</td>
+        <td>Classificação física: Novo, Bom, Ocioso, Recuperável</td>
+      </tr>
+      <tr>
+        <td><b>Passo 2</b></td>
+        <td><b>Número de Série</b></td>
+        <td><code>patrimonio.bem</code></td>
+        <td><code>numero_serie</code></td>
+        <td>VARCHAR</td>
+        <td>Número de série de fábrica do equipamento</td>
+      </tr>
+      <tr>
+        <td><b>Passo 3</b></td>
+        <td><b>Número do Tombo Gerado</b></td>
+        <td><code>patrimonio.bem</code></td>
+        <td><code style="color:#d81b60; font-weight:bold;">num_tombamento</code></td>
+        <td>VARCHAR(20)</td>
+        <td><b>Chave Única (UNIQUE):</b> Padrão obrigatório de 10 dígitos numéricos</td>
+      </tr>
+      <tr>
+        <td><b>Passo 3</b></td>
+        <td><b>Unidade de Alocação</b></td>
+        <td><code>patrimonio.termo_responsabilidade</code></td>
+        <td><code style="color:#0288d1; font-weight:bold;">id_unidade_responsavel</code></td>
+        <td>BIGINT (FK)</td>
+        <td>Setor detentor da responsabilidade jurídica da carga</td>
+      </tr>
+      <tr>
+        <td><b>Passo 3</b></td>
+        <td><b>Localidade (Sala / Bloco)</b></td>
+        <td><code>patrimonio.bem</code></td>
+        <td><code style="color:#0288d1; font-weight:bold;">id_local</code></td>
+        <td>BIGINT (FK)</td>
+        <td>Endereço físico exato na tabela <code>local_bem</code></td>
+      </tr>
+      <tr>
+        <td><b>Passo 3</b></td>
+        <td><b>Servidor Responsável</b></td>
+        <td><code>patrimonio.termo_responsabilidade</code></td>
+        <td><code style="color:#0288d1; font-weight:bold;">id_servidor_responsavel</code></td>
+        <td>BIGINT (FK)</td>
+        <td>Servidor ativo titular da chefia que responde pelo setor</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script src="dados_tutoriais.js?v=20261218a"></script>
+<script>
+let tutorialAtual = "TUT-PAT-01";
+let passoAtual = 0;
+let modoAtual = "tela";
+let showDbBadges = true;
+let htmlVisaoBancoOriginal = "";
+
+const MAPA_PREFIXO_MODULO = {
+  "PAT": { sistema: "SIPAC", modulo: "patrimonio", diagrama: "../Banco/diagrama - patrimonio.png", nomeModulo: "Módulo Patrimônio" },
+  "TRA": { sistema: "SIPAC", modulo: "transporte", diagrama: "../Banco/diagrama - transporte.png", nomeModulo: "Módulo Transportes" },
+  "CAT": { sistema: "SIPAC", modulo: "catalogo", diagrama: "../Banco/diagrama - catalogo_material.png", nomeModulo: "Módulo Catálogo de Materiais" },
+  "ALM": { sistema: "SIPAC", modulo: "almoxarifado", diagrama: "../Banco/diagrama - almoxarifado.png", nomeModulo: "Módulo Almoxarifado" },
+  "PRO": { sistema: "SIPAC", modulo: "protocolo", diagrama: "../Banco/diagrama - protocolo.png", nomeModulo: "Módulo Protocolo" },
+  "ORC": { sistema: "SIPAC", modulo: "orcamento", diagrama: "../Banco/diagrama - orcamento.png", nomeModulo: "Módulo Orçamento" },
+  "LIQ": { sistema: "SIPAC", modulo: "liquidacao", diagrama: "../Banco/diagrama - liquidacao.png", nomeModulo: "Módulo Liquidação de Despesas" },
+  "CMP": { sistema: "SIPAC", modulo: "compras", diagrama: "../Banco/diagrama - compras.png", nomeModulo: "Módulo Compras" },
+  "LIC": { sistema: "SIPAC", modulo: "licitacao", diagrama: "../Banco/diagrama - licitacao.png", nomeModulo: "Módulo Licitação" },
+  "ARP": { sistema: "SIPAC", modulo: "registro_preco", diagrama: "../Banco/diagrama - registro_preco.png", nomeModulo: "Módulo Registro de Preço" },
+  "CON": { sistema: "SIPAC", modulo: "contratos", diagrama: "../Banco/diagrama - contratos.png", nomeModulo: "Módulo Contratos" },
+  "ADM": { sistema: "SIGADMIN", modulo: "sigadmin_unidades", diagrama: "", nomeModulo: "Gestão de Unidades" },
+  "PRF": { sistema: "SIGADMIN", modulo: "sigadmin_perfis", diagrama: "", nomeModulo: "Permissões e Perfis" },
+  "ENS": { sistema: "SUAP", modulo: "suap_ensino", diagrama: "", nomeModulo: "Ensino" },
+  "DOC": { sistema: "SUAP", modulo: "suap_institucional", diagrama: "", nomeModulo: "Documentos e Processos Eletrônicos" },
+  "RH": { sistema: "SUAP", modulo: "suap_rh", diagrama: "", nomeModulo: "Gestão de Pessoas" }
+};
+
+const INFO_SISTEMAS = {
+  "SIPAC": {
+    id: "SIPAC",
+    sigla: "SIPAC",
+    nomeCompleto: "SIPAC — Sistema Integrado de Patrimônio, Administração e Contratos • IFAL",
+    subInfo: "Usuário: SERVIDOR ATIVO (IFAL) | Perfil: Operador / Gestor Setorial",
+    possuiBanco: true
+  },
+  "SIGADMIN": {
+    id: "SIGADMIN",
+    sigla: "SIGAdmin",
+    nomeCompleto: "IFAL - SIGAdmin — Sistema de Administração dos Sistemas (Técnica e Gestão)",
+    subInfo: "Usuário: ADMINISTRADOR DTI (IFAL) | Portal da Administração",
+    possuiBanco: true
+  },
+  "SUAP": {
+    id: "SUAP",
+    sigla: "SUAP",
+    nomeCompleto: "SUAP — Sistema Unificado de Administração Pública • IFAL",
+    subInfo: "Usuário: SERVIDOR ATIVO (IFAL) | Ambiente Institucional SUAP",
+    possuiBanco: false
+  }
+};
+
+function obterMetaPorCodigo(codigo) {
+  const partes = (codigo || "").split("-");
+  const prefixo = partes.length > 1 ? partes[1] : "";
+  const mapMod = MAPA_PREFIXO_MODULO[prefixo] || { sistema: "SIPAC", modulo: "patrimonio", diagrama: "", nomeModulo: "Geral" };
+  const infoSis = INFO_SISTEMAS[mapMod.sistema] || INFO_SISTEMAS["SIPAC"];
+  return { prefixo, mapMod, infoSis };
+}
+
+function tutorialPossuiColunasBanco(dados) {
+  if (!dados || !Array.isArray(dados.passos)) return false;
+  return dados.passos.some(p => Array.isArray(p.campos) && p.campos.some(c => Boolean(c.colBanco)));
+}
+
+function renderizarVisaoBanco() {
+  const visaoBanco = document.getElementById("visaoBanco");
+  if (!visaoBanco) return;
+
+  const dados = FLUXOS[tutorialAtual];
+  const { mapMod, infoSis } = obterMetaPorCodigo(tutorialAtual);
+  const temBanco = infoSis.possuiBanco && tutorialPossuiColunasBanco(dados);
+
+  // Caso SUAP ou sistema sem base de dados disponibilizada: não exibir nenhuma tabela
+  if (!temBanco) {
+    visaoBanco.innerHTML = "";
+    return;
+  }
+
+  // Se for o TUT-PAT-01 original, exibe o layout detalhado completo
+  if (tutorialAtual === "TUT-PAT-01" && htmlVisaoBancoOriginal) {
+    visaoBanco.innerHTML = htmlVisaoBancoOriginal;
+    return;
+  }
+
+  // Para os demais tutoriais com banco mapeado (SIPAC / SIGAdmin), gera a matriz de-para dinâmica do próprio tutorial
+  let linhasHtml = "";
+  const tabelasUnicas = new Set();
+
+  (dados.passos || []).forEach((p, idx) => {
+    (p.campos || []).forEach(c => {
+      if (c.colBanco) {
+        const partesCol = c.colBanco.split(".");
+        const nomeTabela = partesCol.length >= 2 ? `${partesCol[0]}.${partesCol[1]}` : c.colBanco;
+        const nomeColuna = partesCol.length >= 3 ? partesCol.slice(2).join(".") : (partesCol[1] || c.colBanco);
+        tabelasUnicas.add(nomeTabela);
+        linhasHtml += `
+          <tr>
+            <td><b>Passo ${idx + 1}</b></td>
+            <td><b>${c.label}</b></td>
+            <td><code>${nomeTabela}</code></td>
+            <td><code style="color:#0288d1; font-weight:bold;">${nomeColuna}</code></td>
+            <td>${c.obrigatorio ? 'NOT NULL' : 'NULLABLE'}</td>
+            <td>${c.ajuda || 'Campo persistido na operação'}</td>
+          </tr>
+        `;
+      }
+    });
+  });
+
+  visaoBanco.innerHTML = `
+    <div class="db-header">
+      <div>
+        <h3 style="font-size:1.15rem; margin-bottom:3px;">🗄️ Estrutura Relacional do Banco de Dados — ${infoSis.sigla} (${mapMod.nomeModulo})</h3>
+        <p style="font-size:0.84rem; color:#e1bee7;">Mapeamento de tabelas e colunas para <b>${dados.titulo}</b></p>
+      </div>
+      ${mapMod.diagrama ? `
+        <a href="${mapMod.diagrama}" target="_blank" class="sipac-btn" style="background:#fff; color:#4a148c; border:none; text-decoration:none;">
+          🖼️ Ver Diagrama Oficial (.png)
+        </a>
+      ` : ''}
+    </div>
+
+    <h4 style="color:#4a148c; margin-bottom:12px; font-size:1rem; border-left:4px solid #7b1fa2; padding-left:8px;">
+      Matriz De-Para: Onde cada campo de ${tutorialAtual} é gravado no Banco de Dados (${Array.from(tabelasUnicas).join(", ")})
+    </h4>
+
+    <table class="mapping-table">
+      <thead>
+        <tr>
+          <th>Passo / Tela</th>
+          <th>Campo no Formulário</th>
+          <th>Tabela no PostgreSQL</th>
+          <th>Coluna Física</th>
+          <th>Restrição</th>
+          <th>Descrição / Regra</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${linhasHtml}
+      </tbody>
+    </table>
+  `;
+}
+
+function alternarModo(modo) {
+  const dados = FLUXOS[tutorialAtual];
+  const { infoSis } = obterMetaPorCodigo(tutorialAtual);
+  const temBanco = infoSis.possuiBanco && tutorialPossuiColunasBanco(dados);
+
+  // Se não houver base de dados para este sistema (ex: SUAP), manter em modo 'tela' e não exibir tabela do banco
+  if (modo === "banco" && !temBanco) {
+    modo = "tela";
+  }
+
+  modoAtual = modo;
+  const btnTela = document.getElementById("btnModoTela");
+  const btnBanco = document.getElementById("btnModoBanco");
+  const visaoTela = document.getElementById("visaoTela");
+  const visaoBanco = document.getElementById("visaoBanco");
+
+  if (modo === "tela") {
+    btnTela.className = "mode-btn active";
+    if (btnBanco) btnBanco.className = "mode-btn";
+    visaoTela.style.display = "grid";
+    visaoBanco.style.display = "none";
+  } else {
+    btnTela.className = "mode-btn";
+    if (btnBanco) btnBanco.className = "mode-btn active db-mode";
+    visaoTela.style.display = "none";
+    renderizarVisaoBanco();
+    visaoBanco.style.display = "block";
+  }
+}
+
+function toggleBadges(checked) {
+  showDbBadges = checked;
+  renderizarSimulador();
+}
+
+function renderizarSimulador() {
+  const dados = FLUXOS[tutorialAtual];
+  if (!dados) return;
+
+  const { infoSis } = obterMetaPorCodigo(tutorialAtual);
+  document.body.classList.toggle("theme-suap", infoSis.id === "SUAP");
+  const temBanco = infoSis.possuiBanco && tutorialPossuiColunasBanco(dados);
+
+  document.title = `Simulador de Telas — ${infoSis.sigla} IFAL (${tutorialAtual})`;
+  document.getElementById("topTutorialTitle").textContent = dados.titulo;
+  document.getElementById("sipacBreadcrumbs").innerHTML = dados.caminho.replace(/>/g, "&gt;");
+
+  const badgeTop = document.getElementById("topInteractiveBadge");
+  if (badgeTop) badgeTop.textContent = `GUIA INTERATIVO ${infoSis.sigla.toUpperCase()} IFAL`;
+
+  const btnTela = document.getElementById("btnModoTela");
+  if (btnTela) btnTela.innerHTML = `🖥️ Telas do ${infoSis.sigla}`;
+
+  const btnBanco = document.getElementById("btnModoBanco");
+  if (btnBanco) {
+    btnBanco.style.display = temBanco ? "inline-flex" : "none";
+  }
+
+  const lblToggleDb = document.getElementById("lblToggleDbBadges");
+  if (lblToggleDb) {
+    lblToggleDb.style.display = temBanco ? "flex" : "none";
+  }
+
+  const simSysName = document.getElementById("simSysName");
+  const simSubInfo = document.getElementById("simSubInfo");
+  if (simSysName) simSysName.textContent = infoSis.nomeCompleto;
+  if (simSubInfo) simSubInfo.textContent = infoSis.subInfo;
+
+  const guideIntro = document.getElementById("guideIntro");
+  if (guideIntro) {
+    if (temBanco) {
+      guideIntro.textContent = `Preencha os campos simulados na tela à esquerda. As etiquetas roxas indicam onde o dado é salvo fisicamente no PostgreSQL do ${infoSis.sigla}.`;
+    } else {
+      guideIntro.textContent = `Preencha os campos simulados na tela do ${infoSis.sigla} à esquerda e acompanhe as instruções passo a passo de cada campo ao lado.`;
+    }
+  }
+
+  renderizarVisaoBanco();
+  if (!temBanco && modoAtual === "banco") {
+    alternarModo("tela");
+  }
+
+  const stepNav = document.getElementById("stepNav");
+  let navHtml = "";
+  dados.passos.forEach((p, idx) => {
+    const activeClass = idx === passoAtual ? "active" : "";
+    navHtml += `
+      <button class="step-btn ${activeClass}" onclick="irParaPasso(${idx})">
+        <span class="badge">${idx + 1}</span>
+        ${p.nome}
+      </button>
+    `;
+  });
+  stepNav.innerHTML = navHtml;
+
+  const passo = dados.passos[passoAtual];
+  const usaTelaReal = Array.isArray(passo.imagensTela) && passo.imagensTela.length > 0;
+  const container = document.getElementById("sipacScreenContent");
+
+  if (guideIntro && usaTelaReal) {
+    guideIntro.textContent = `Acompanhe a captura real da tela do ${infoSis.sigla} à esquerda (clique na imagem para ampliar) e confira abaixo os detalhes dos campos e colunas do banco.`;
+  }
+  
+  let formHtml = `
+    <div class="screen-title">
+      <span>${passo.telaTitulo}</span>
+      <span style="font-size:0.8rem; font-weight:normal; color:#666;">Etapa ${passoAtual + 1} de ${dados.passos.length}</span>
+    </div>
+    <p style="font-size:0.85rem; color:#555; margin-bottom:12px;">${passo.instrucao || passo.subcabecalho || ''}</p>
+  `;
+
+  if (usaTelaReal) {
+    formHtml += `<div class="real-screen-gallery">`;
+    passo.imagensTela.forEach((img, iIdx) => {
+      const legendaSegura = (img.legenda || passo.telaTitulo).replace(/'/g, "\\'");
+      formHtml += `
+        <div class="real-screen-card">
+          <div class="real-screen-bar">
+            <span>📸 Captura Real do ${infoSis.sigla}${passo.imagensTela.length > 1 ? ` (${iIdx + 1}/${passo.imagensTela.length})` : ''}</span>
+            <span class="real-screen-zoom-hint">🔍 Clique para ampliar</span>
+          </div>
+          <div class="real-screen-img-wrap" onclick="abrirLightboxSim('${img.src}', '${legendaSegura}')">
+            <img class="real-screen-img" src="${img.src}" alt="${img.legenda || passo.telaTitulo}">
+          </div>
+          ${img.legenda ? `<div class="real-screen-caption">${img.legenda}</div>` : ''}
+        </div>
+      `;
+    });
+    formHtml += `</div>`;
+  } else {
+    formHtml += `<table class="table-form">`;
+
+    passo.campos.forEach(c => {
+      formHtml += `
+        <tr>
+          <td class="label">
+            ${c.label} ${c.obrigatorio ? '<span class="required">*</span>' : ''} :
+          </td>
+          <td class="input-cell">
+      `;
+
+      if (c.tipo === "select") {
+        formHtml += `<select class="sim-select sim-filled">`;
+        (c.opcoes || []).forEach(op => {
+          const sel = op === c.valor ? "selected" : "";
+          formHtml += `<option ${sel}>${op}</option>`;
+        });
+        formHtml += `</select>`;
+      } else if (c.tipo === "textarea") {
+        formHtml += `<textarea class="sim-textarea sim-filled" rows="2">${c.valor}</textarea>`;
+      } else {
+        formHtml += `<input type="${c.tipo || 'text'}" class="sim-input sim-filled" value="${c.valor}">`;
+      }
+
+      if (c.exemplo) {
+        formHtml += `
+              <span class="helper-text">💡 Valor sugerido/padrão: <b>${c.exemplo}</b></span>
+        `;
+      }
+
+      if (temBanco && showDbBadges && c.colBanco) {
+        formHtml += `
+            <div class="db-column-badge">💾 Grava em: <b>${c.colBanco}</b></div>
+        `;
+      }
+
+      formHtml += `
+          </td>
+        </tr>
+      `;
+    });
+
+    formHtml += `</table>`;
+  }
+
+  if (passo.tabelaExtra) {
+    formHtml += `
+      <div style="margin-top:15px;">
+        <h4 style="font-size:0.88rem; color:#1c4b75; margin-bottom:6px;">${passo.tabelaExtra.titulo}</h4>
+        <table class="data-table">
+          <tr>
+            ${passo.tabelaExtra.colunas.map(col => `<th>${col}</th>`).join("")}
+          </tr>
+          ${passo.tabelaExtra.linhas.map(row => `
+            <tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>
+          `).join("")}
+        </table>
+      </div>
+    `;
+  }
+
+  container.innerHTML = formHtml;
+
+  const buttonsContainer = document.getElementById("sipacActionButtons");
+  let btnHtml = "";
+
+  if (passoAtual > 0) {
+    btnHtml += `<button class="sipac-btn" onclick="irParaPasso(${passoAtual - 1})">&laquo; Voltar Etapa</button>`;
+  }
+
+  if (passoAtual < dados.passos.length - 1) {
+    btnHtml += `<button class="sipac-btn primary" onclick="irParaPasso(${passoAtual + 1})">Continuar / Próxima Etapa &raquo;</button>`;
+  } else {
+    btnHtml += `<button class="sipac-btn primary" onclick="alert('Simulação de tela concluída! No ${infoSis.sigla} real, a operação seria concluída com sucesso.')">Confirmar &amp; Gravar Operação</button>`;
+  }
+
+  btnHtml += `<button class="sipac-btn ${infoSis.id === 'SUAP' ? 'danger-suap' : ''}" onclick="alert('Operação cancelada na simulação.')">Cancelar</button>`;
+  buttonsContainer.innerHTML = btnHtml;
+
+  document.getElementById("alertText").textContent = passo.alerta || passo.anotacao || `Confira atentamente os campos obrigatórios antes de confirmar a etapa no ${infoSis.sigla}.`;
+  
+  const fieldGuidesList = document.getElementById("fieldGuidesList");
+  let guideCardsHtml = "";
+  passo.campos.forEach(c => {
+    guideCardsHtml += `
+      <div class="field-guide-card">
+        <div class="title">${c.label} ${c.obrigatorio ? '(Obrigatório)' : '(Opcional)'}</div>
+        ${c.ajuda ? `<p>${c.ajuda}</p>` : ''}
+        ${c.exemplo ? `<span class="example">Exemplo: ${c.exemplo}</span>` : ''}
+        ${(temBanco && c.colBanco) ? `<div style="margin-top:4px; font-size:0.75rem; color:#4a148c; font-family:monospace;"><b>Coluna DB:</b> ${c.colBanco}</div>` : ''}
+      </div>
+    `;
+  });
+  fieldGuidesList.innerHTML = guideCardsHtml;
+}
+
+function abrirLightboxSim(src, legenda) {
+  let lb = document.getElementById("imgLightboxSim");
+  if (!lb) {
+    lb = document.createElement("div");
+    lb.id = "imgLightboxSim";
+    lb.className = "img-lightbox";
+    lb.innerHTML = `<img id="imgLightboxSimPic" src="" alt=""><div id="imgLightboxSimCap" class="img-lightbox-caption"></div>`;
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    document.body.appendChild(lb);
+  }
+  document.getElementById("imgLightboxSimPic").src = src;
+  document.getElementById("imgLightboxSimCap").textContent = `${legenda} (clique em qualquer lugar para fechar)`;
+  lb.classList.add("open");
+}
+
+function irParaPasso(idx) {
+  passoAtual = idx;
+  renderizarSimulador();
+}
+
+function atualizarContextoNavegacao() {
+  const urlParams = new URLSearchParams(window.location.search);
+  let sistema = urlParams.get("sistema");
+  let modulo = urlParams.get("modulo");
+  let q = urlParams.get("q") || urlParams.get("busca");
+
+  const { mapMod } = obterMetaPorCodigo(tutorialAtual);
+
+  if (!sistema || sistema !== mapMod.sistema) {
+    sistema = mapMod.sistema;
+    modulo = mapMod.modulo;
+  } else if (!modulo) {
+    modulo = mapMod.modulo;
+  }
+
+  // Atualizar o botão Voltar para a Busca
+  const btnVoltar = document.getElementById("btnVoltarBusca");
+  if (btnVoltar) {
+    const paramsRetorno = new URLSearchParams();
+    if (sistema && sistema !== "TODOS") paramsRetorno.set("sistema", sistema);
+    if (modulo && modulo !== "TODOS") paramsRetorno.set("modulo", modulo);
+    if (q) paramsRetorno.set("q", q);
+    
+    const qs = paramsRetorno.toString();
+    btnVoltar.href = qs ? `index.html?${qs}` : "index.html";
+  }
+
+  // Atualizar a aba superior do Manual preservando o contexto
+  const paramsAbas = new URLSearchParams();
+  paramsAbas.set("tut", tutorialAtual);
+  if (sistema && sistema !== "TODOS") paramsAbas.set("sistema", sistema);
+  if (modulo && modulo !== "TODOS") paramsAbas.set("modulo", modulo);
+  if (q) paramsAbas.set("q", q);
+  const qsAbas = paramsAbas.toString();
+
+  const btnManual = document.getElementById("btnModoManual");
+  if (btnManual) btnManual.href = `manual.html?${qsAbas}`;
+}
+
+function mudarTutorial(codigo) {
+  tutorialAtual = codigo;
+  passoAtual = 0;
+  atualizarContextoNavegacao();
+  renderizarSimulador();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  const visaoBancoEl = document.getElementById("visaoBanco");
+  if (visaoBancoEl) {
+    htmlVisaoBancoOriginal = visaoBancoEl.innerHTML;
+  }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const tutParam = urlParams.get('tut');
+  const modoParam = urlParams.get('modo');
+
+  if (tutParam && FLUXOS[tutParam]) {
+    tutorialAtual = tutParam;
+    document.getElementById("tutorialSelect").value = tutParam;
+  }
+
+  atualizarContextoNavegacao();
+  renderizarSimulador();
+
+  if (modoParam === "banco") {
+    alternarModo("banco");
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+# 05 — Backlog Geral de Rotinas & Status das Tarefas (SIPAC / IFAL)
+
+> **Guia do Arquivo para o Desenvolvedor e a IA:**
+> - **Papel & Responsabilidade:** Controle de status, prioridades e progresso de mapeamento e elaboração de tutoriais do SIPAC.
+> - **Status Possíveis:** `Backlog`, `Em Andamento`, `Em Revisão`, `Concluído`.
+> - **Como Incluir ou Alterar Critérios:** Conforme cada rotina for selecionada para elaboração ou concluída, atualize a tabela correspondente.
+
+---
+
+## 1. Quadro Geral de Progresso
+
+| Módulo | Total Rotinas Mapeadas | Concluídas | Em Andamento | No Backlog |
+| :--- | :--- | :--- | :--- | :--- |
+| **Patrimônio Móvel** | 12 | 12 | 0 | 0 |
+| **Transporte** | 7 | 7 | 0 | 0 |
+| **Almoxarifado** | 3 | 3 | 0 | 0 |
+| **Catálogo de Materiais** | 1 | 1 | 0 | 0 |
+| **Compras de Materiais** | 2 | 2 | 0 | 0 |
+| **Licitação** | 2 | 2 | 0 | 0 |
+| **Registro de Preço** | 2 | 2 | 0 | 0 |
+| **Contratos** | 2 | 2 | 0 | 0 |
+| **Liquidação de Despesa** | 2 | 2 | 0 | 0 |
+| **Orçamento** | 2 | 2 | 0 | 0 |
+| **Protocolo** | 2 | 2 | 0 | 0 |
+| **SIGAdmin — Unidades** | 2 | 2 | 0 | 0 |
+| **SIGAdmin — Permissões e Perfis** | 2 | 2 | 0 | 0 |
+| **SUAP — Ensino** | 7 | 1 | 0 | 6 |
+| **SUAP — Documentos e Processos Eletrônicos** | 10 | 3 | 0 | 7 |
+| **SUAP — Gestão de Pessoas** | 6 | 2 | 0 | 4 |
+| **SUAP — Administração** | 13 | 0 | 0 | 13 |
+| **SUAP — Pesquisa e Inovação** | 6 | 0 | 0 | 6 |
+| **SUAP — Extensão** | 6 | 0 | 0 | 6 |
+| **SUAP — Serviço Social / Assistência** | 7 | 0 | 0 | 7 |
+| **SUAP — Saúde e Qualidade de Vida** | 7 | 0 | 0 | 7 |
+| **SUAP — Comunicação Social** | 5 | 0 | 0 | 5 |
+| **SUAP — Tecnologia da Informação** | 7 | 0 | 0 | 7 |
+| **TOTAL** | **115** | **47** | **0** | **68** |
+
+> ⚠️ **Nota de Arquitetura de Dados (SUAP):** Conforme diretriz do usuário, a modelagem física do banco de dados relacional (DER / PostgreSQL) para todos os módulos do SUAP permanece **em aberto no backlog** aguardando fornecimento do dicionário de dados pela DTI/IFAL.
+
+---
+
+## 2. Detalhamento de Rotinas por Módulo
+
+### 2.1 Transporte (Base nos manuais em `Material de Terceiro/transporte`)
+| ID | Rotina / Processo | Perfil Alvo | Status | Arquivo de Destino |
+| :--- | :--- | :--- | :--- | :--- |
+| `TRA-01` | Gestão de Veículos da Frota (Cadastrar, Alterar e Alterar Km) | Gestor de Transporte | `Concluído` | [TUT-TRA-01-cadastrar-veiculo-frota.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Transporte/TUT-TRA-01-cadastrar-veiculo-frota.md) |
+| `TRA-02` | Cadastrar Solicitação de Reserva de Veículo | Servidor Requisitante | `Concluído` | [TUT-TRA-02-solicitar-reserva-veiculo.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Transporte/TUT-TRA-02-solicitar-reserva-veiculo.md) |
+| `TRA-03` | Atender / Autorizar Solicitação de Reserva | Gestor de Transporte / Chefia | `Concluído` | [TUT-TRA-03-atender-reserva-veiculo.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Transporte/TUT-TRA-03-atender-reserva-veiculo.md) |
+| `TRA-04` | Registrar Saída e Retorno de Veículo | Gestor / Fiscal de Frota | `Concluído` | [TUT-TRA-04-registrar-saida-retorno.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Transporte/TUT-TRA-04-registrar-saida-retorno.md) |
+| `TRA-05` | Cadastrar Multa de Veículo | Gestor de Frota | `Concluído` | [TUT-TRA-05-cadastrar-multa.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Transporte/TUT-TRA-05-cadastrar-multa.md) |
+| `TRA-06` | Gestão de Abastecimento de Veículos da Frota | Fiscal / Gestor de Frota | `Concluído` | [TUT-TRA-06-abastecimento-veiculos.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Transporte/TUT-TRA-06-abastecimento-veiculos.md) |
+| `TRA-07` | Gestão de Gastos e Manutenção da Frota | Fiscal Técnico / Gestor de Frota | `Concluído` | [TUT-TRA-07-gastos-manutencao-veiculos.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Transporte/TUT-TRA-07-gastos-manutencao-veiculos.md) |
+
+### 2.2 Patrimônio Móvel (Base nos manuais em `Material de Terceiro/patrimonio`)
+| ID | Rotina / Processo | Perfil Alvo | Status | Arquivo de Destino |
+| :--- | :--- | :--- | :--- | :--- |
+| `PAT-01` | Tombamento Manual por Outros Tipos de Entrada | Agente de Patrimônio | `Concluído` | [TUT-PAT-01-tombamento-manual.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Patrimonio/TUT-PAT-01-tombamento-manual.md) |
+| `PAT-02` | Transferência e Movimentação de Bens | Servidor / Agente Setorial | `Concluído` | [TUT-PAT-02-transferencia-bens.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Patrimonio/TUT-PAT-02-transferencia-bens.md) |
+| `PAT-03` | Consulta Geral e Inventário da Carga Setorial | Chefia / Servidor | `Concluído` | [TUT-PAT-03-inventario-bens.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Patrimonio/TUT-PAT-03-inventario-bens.md) |
+| `PAT-04` | Cancelamento de Tombamento de Bens | Gestor de Patrimônio | `Concluído` | [TUT-PAT-04-cancelar-tombamento.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Patrimonio/TUT-PAT-04-cancelar-tombamento.md) |
+| `PAT-05` | Reativação de Tombamento de Bens | Gestor de Patrimônio | `Concluído` | [TUT-PAT-05-reativar-tombamento.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Patrimonio/TUT-PAT-05-reativar-tombamento.md) |
+| `PAT-06` | Termo de Acautelamento de Bens (Uso Externo) | Chefia / Servidor Detentor | `Concluído` | [TUT-PAT-06-acautelamento-bens.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Patrimonio/TUT-PAT-06-acautelamento-bens.md) |
+| `PAT-07` | Cadastro e Listagem da Comissão de Inventário | Gestor de Patrimônio | `Concluído` | [TUT-PAT-07-comissao-inventario.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Patrimonio/TUT-PAT-07-comissao-inventario.md) |
+| `PAT-08` | Levantamento Patrimonial (Lançamento por Sala) | Membro da Comissão | `Concluído` | [TUT-PAT-08-levantamento-patrimonial.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Patrimonio/TUT-PAT-08-levantamento-patrimonial.md) |
+| `PAT-09` | Processamento do Levantamento Patrimonial | Presidente da Comissão | `Concluído` | [TUT-PAT-09-processamento-levantamento.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Patrimonio/TUT-PAT-09-processamento-levantamento.md) |
+| `PAT-10` | Relatórios e Termos de Fechamento do Inventário | Presidente da Comissão / Gestor | `Concluído` | [TUT-PAT-10-relatorios-inventario.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Patrimonio/TUT-PAT-10-relatorios-inventario.md) |
+| `PAT-11` | Relatório RMB e Fechamento Mensal Contábil | Gestor / Setor Contábil | `Concluído` | [TUT-PAT-11-relatorio-rmb.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Patrimonio/TUT-PAT-11-relatorio-rmb.md) |
+| `PAT-12` | Ajuste de Responsável pela Localidade (Local) no Inventário | Gestor de Patrimônio / Comissão de Inventário | `Concluído` | [TUT-PAT-12-ajuste-responsavel-localidade.md](file:///c:/xampp/htdocs/gestao_tutorial_ifal/Tutorial/SIPAC/Patrimonio/TUT-PAT-12-ajuste-responsavel-localidade.md) |
+
+### 2.3 Catálogo de Materiais & Almoxarifado
+| ID | Rotina / Processo | Perfil Alvo | Status | Arquivo de Destino |
+| :--- | :--- | :--- | :--- | :--- |
+| `CAT-01` | Consulta e Solicitação de Cadastro de Material (CATMAT) | Qualquer Servidor | `Concluído` | [TUT-CAT-01-consulta-solicitacao-material.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Catalogo/TUT-CAT-01-consulta-solicitacao-material.md) |
+| `ALM-01` | Requisição de Material de Consumo | Servidor Requisitante | `Concluído` | [TUT-ALM-01-requisicao-material.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Almoxarifado/TUT-ALM-01-requisicao-material.md) |
+| `ALM-02` | Atendimento e Baixa de Requisição | Almoxarife | `Concluído` | [TUT-ALM-02-atendimento-requisicao.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Almoxarifado/TUT-ALM-02-atendimento-requisicao.md) |
+| `ALM-03` | Entrada de Notas e Recebimento de Materiais | Almoxarife | `Concluído` | [TUT-ALM-03-entrada-materiais-estoque.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Almoxarifado/TUT-ALM-03-entrada-materiais-estoque.md) |
+
+### 2.4 Protocolo
+| ID | Rotina / Processo | Perfil Alvo | Status | Arquivo de Destino |
+| :--- | :--- | :--- | :--- | :--- |
+| `PRO-01` | Autuação e Cadastro de Processo Eletrônico | Servidor Geral | `Concluído` | [TUT-PRO-01-autuar-processo.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Protocolo/TUT-PRO-01-autuar-processo.md) |
+| `PRO-02` | Tramitação, Despacho e Juntada de Documentos | Servidor / Protocolista | `Concluído` | [TUT-PRO-02-tramitacao-despachos.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Protocolo/TUT-PRO-02-tramitacao-despachos.md) |
+
+### 2.5 Orçamento & Liquidação
+| ID | Rotina / Processo | Perfil Alvo | Status | Arquivo de Destino |
+| :--- | :--- | :--- | :--- | :--- |
+| `ORC-01` | Consulta de Dotação e Execução Orçamentária | Gestor de Unidade / Servidor | `Concluído` | [TUT-ORC-01-consulta-dotacao.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Orcamento/TUT-ORC-01-consulta-dotacao.md) |
+| `ORC-02` | Descentralização e Remanejamento Orçamentário | Gestor PROAD | `Concluído` | [TUT-ORC-02-descentralizacao-credito.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Orcamento/TUT-ORC-02-descentralizacao-credito.md) |
+| `LIQ-01` | Atesto de Nota Fiscal / Fatura | Fiscal de Contrato / Recebedor | `Concluído` | [TUT-LIQ-01-atesto-nota-fiscal.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Liquidacao/TUT-LIQ-01-atesto-nota-fiscal.md) |
+| `LIQ-02` | Liquidação de Despesa e Envio para Pagamento | Setor Contábil / Financeiro | `Concluído` | [TUT-LIQ-02-liquidar-despesa.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Liquidacao/TUT-LIQ-02-liquidar-despesa.md) |
+
+### 2.6 Compras, Licitação, Registro de Preço & Contratos
+| ID | Rotina / Processo | Perfil Alvo | Status | Arquivo de Destino |
+| :--- | :--- | :--- | :--- | :--- |
+| `CMP-01` | Cadastro de Requisição de Compra | Servidor Requisitante | `Concluído` | [TUT-CMP-01-requisicao-compra.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Compras/TUT-CMP-01-requisicao-compra.md) |
+| `CMP-02` | Consolidação do Plano de Compras | Setor de Compras | `Concluído` | [TUT-CMP-02-consolidar-compras.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Compras/TUT-CMP-02-consolidar-compras.md) |
+| `LIC-01` | Formalização de Processo Licitatório / TR | Equipe de Planejamento | `Concluído` | [TUT-LIC-01-formalizacao-licitacao.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Licitacao/TUT-LIC-01-formalizacao-licitacao.md) |
+| `LIC-02` | Cadastro e Julgamento de Propostas | Agente de Contratação / Pregoeiro | `Concluído` | [TUT-LIC-02-julgamento-propostas.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Licitacao/TUT-LIC-02-julgamento-propostas.md) |
+| `ARP-01` | Adesão a Ata de Registro de Preços ("Carona") | Setor de Compras | `Concluído` | [TUT-ARP-01-adesao-carona.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/RegistroPreco/TUT-ARP-01-adesao-carona.md) |
+| `ARP-02` | Controle de Saldos e Empenhos de Ata | Gestor de Atas | `Concluído` | [TUT-ARP-02-controle-saldos-ata.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/RegistroPreco/TUT-ARP-02-controle-saldos-ata.md) |
+| `CON-01` | Cadastro de Contrato e Portaria de Fiscalização | Gestor de Contratos | `Concluído` | [TUT-CON-01-cadastro-contrato.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Contratos/TUT-CON-01-cadastro-contrato.md) |
+| `CON-02` | Registro de Termo Aditivo e Apostilamento | Gestor de Contratos | `Concluído` | [TUT-CON-02-aditivo-apostilamento.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIPAC/Contratos/TUT-CON-02-aditivo-apostilamento.md) |
+
+### 2.7 SIGAdmin — Gestão de Unidades e Chefias (`sigadmin_unidades`)
+| ID | Rotina / Processo | Perfil Alvo | Status | Arquivo de Destino |
+| :--- | :--- | :--- | :--- | :--- |
+| `ADM-01` | Adicionar e Remover Unidades Extras ao Usuário / Servidor | Administrador Geral / Gestor SIGAdmin | `Concluído` | [TUT-ADM-01-adicionar-remover-unidade-extra.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIGADMIN/Unidades/TUT-ADM-01-adicionar-remover-unidade-extra.md) |
+| `ADM-02` | Designação e Cadastro de Responsável por Unidade (Chefia e Direção) | Administrador Geral / Gestor de Pessoas | `Concluído` | [TUT-ADM-02-cadastrar-responsavel-unidade.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIGADMIN/Unidades/TUT-ADM-02-cadastrar-responsavel-unidade.md) |
+
+### 2.8 SIGAdmin — Permissões e Perfis de Acesso (`sigadmin_perfis`)
+| ID | Rotina / Processo | Perfil Alvo | Status | Arquivo de Destino |
+| :--- | :--- | :--- | :--- | :--- |
+| `PRF-01` | Concessão e Gestão de Permissões e Papéis de Acesso a Usuários | Administrador Geral / Gestor de Segurança | `Concluído` | [TUT-PRF-01-conceder-permissoes-papeis-usuario.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIGADMIN/Perfis/TUT-PRF-01-conceder-permissoes-papeis-usuario.md) |
+| `PRF-02` | Permissão de Acesso aos Sistemas (Concessão e Bloqueio Global / GRANT & REVOKE) | Suporte Técnico DTI / Administrador | `Concluído` | [TUT-PRF-02-permissao-acesso-sistemas.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SIGADMIN/Perfis/TUT-PRF-02-permissao-acesso-sistemas.md) |
+
+---
+
+## 3. SUAP — Sistema Unificado de Administração Pública
+
+> **Diretriz de Dados:** Informações de banco de dados (DER / PostgreSQL) mantidas em aberto no backlog aguardando dicionário da DTI.
+
+### 3.1 Ensino (`suap_ensino`)
+| ID | Rotina / Submenu | Perfil Alvo | Status | Arquivo de Destino |
+| :--- | :--- | :--- | :--- | :--- |
+| `ENS-01` | Diário Eletrônico: Registro de Aulas, Frequência e Lançamento de Notas | Docente / Professor | `Concluído` | [TUT-ENS-01-diario-eletronico-frequencia-notas.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SUAP/Ensino/TUT-ENS-01-diario-eletronico-frequencia-notas.md) |
+| `ENS-02` | Gestão de Cursos, Matrizes e Componentes Curriculares | Coordenação / Registro Acadêmico | `Backlog` | `Tutorial/SUAP/Ensino/TUT-ENS-02-matrizes-curriculares.md` |
+| `ENS-03` | Procedimentos de Matrícula, Trancamento e Transferência | Registro Acadêmico | `Backlog` | `Tutorial/SUAP/Ensino/TUT-ENS-03-matricula-trancamento.md` |
+| `ENS-04` | Elaboração e Homologação de PIT e RIT Docente | Docente / Chefia | `Backlog` | `Tutorial/SUAP/Ensino/TUT-ENS-04-pit-rit-docente.md` |
+| `ENS-05` | Plano Pedagógico de Curso (PPC) e Atos Regulatórios | Equipe Pedagógica | `Backlog` | `Tutorial/SUAP/Ensino/TUT-ENS-05-plano-pedagogico-curso.md` |
+| `ENS-06` | Processos Seletivos: Editais, Inscrições e Convocação de Candidatos | Comissão de Processo Seletivo | `Backlog` | `Tutorial/SUAP/Ensino/TUT-ENS-06-processos-seletivos.md` |
+| `ENS-07` | Emissão e Registro de Certificados, Diplomas e Declarações | Registro Acadêmico | `Backlog` | `Tutorial/SUAP/Ensino/TUT-ENS-07-diplomas-certificados.md` |
+
+### 3.2 Documentos e Processos Eletrônicos / Gestão Institucional (`suap_institucional`)
+| ID | Rotina / Submenu | Perfil Alvo | Status | Arquivo de Destino |
+| :--- | :--- | :--- | :--- | :--- |
+| `DOC-01` | Processos Eletrônicos: Abertura, Adição de Documentos e Tramitação | Servidor Geral | `Concluído` | [TUT-DOC-01-processo-eletronico-suap.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SUAP/GestaoInstitucional/TUT-DOC-01-processo-eletronico-suap.md) |
+| `DOC-02` | Apensamento de Processos Eletrônicos: Regras, Tramitação Conjunta, Desapensação e Emissão de PDF | Servidor Geral / Protocolo | `Concluído` | [TUT-DOC-02-apensamento-processos-suap.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SUAP/GestaoInstitucional/TUT-DOC-02-apensamento-processos-suap.md) |
+| `DOC-03` | Anexação de Processos Eletrônicos (Juntada por Anexação): Embasamento Teórico, Regras, Efeitos e Emissão de PDF Unificado | Servidor Geral / Protocolo | `Concluído` | [TUT-DOC-03-anexacao-processos-suap.md](file:///c:/IFAL/Reitoria/SIPAC/Tutorial/SUAP/GestaoInstitucional/TUT-DOC-03-anexacao-processos-suap.md) |
+| `DOC-04` | Documentos Eletrônicos: Minutas, Modelos e Assinatura ICP-Brasil | Servidor Geral | `Backlog` | `Tutorial/SUAP/GestaoInstitucional/TUT-DOC-04-documentos-assinatura-digital.md` |
+| `DOC-05` | Central de Serviços: Catálogo e Acompanhamento de Chamados | Usuário Geral / Atendentes | `Backlog` | `Tutorial/SUAP/GestaoInstitucional/TUT-DOC-05-central-servicos-helpdesk.md` |
+| `DOC-06` | Planejamento Estratégico: PDI, Indicadores, Metas e Farol | Gestores / PRODIN | `Backlog` | `Tutorial/SUAP/GestaoInstitucional/TUT-DOC-06-planejamento-estrategico-pdi.md` |
+| `DOC-07` | Gestão de Eleições Institucionais: Inscrição, Votação e Apuração | Comissão Eleitoral | `Backlog` | `Tutorial/SUAP/GestaoInstitucional/TUT-DOC-07-eleicoes-institucionais.md` |
+| `DOC-08` | Gerenciador de Projetos Institucionais | Gestores de Projetos | `Backlog` | `Tutorial/SUAP/GestaoInstitucional/TUT-DOC-08-gerenciador-projetos.md` |
+| `DOC-09` | Gestão Integrada de Indicadores e Avaliação | Equipe de Governança | `Backlog` | `Tutorial/SUAP/GestaoInstitucional/TUT-DOC-09-gestao-integrada-indicadores.md` |
+| `DOC-10` | Consultas Gerenciais do Tesouro Gerencial | Planejamento Orçamentário | `Backlog` | `Tutorial/SUAP/GestaoInstitucional/TUT-DOC-10-tesouro-gerencial.md` |
+
+### 3.3 Gestão de Pessoas (`suap_rh`)
+| ID | Rotina / Submenu | Perfil Alvo | Status | Arquivo de Destino |
+| :--- | :--- | :--- | :--- | :--- |
+| `RH-01` | Ponto Eletrônico: Registro de Frequência, Justificativas e Ocorrências | Servidor / Chefia | `Concluído` | [TUT-RH-01-ponto-eletronico-frequencia.md](file:///c:/xampp/htdocs/gestao_tutorial_ifal/Tutorial/SUAP/GestaoPessoas/TUT-RH-01-ponto-eletronico-frequencia.md) |
+| `RH-02` | Progressão Funcional por Desempenho (TAE): Requerimento, Anexação de Avaliações e Tramitação para CGP | Servidor TAE | `Concluído` | [TUT-RH-02-progressao-funcional-desempenho.md](file:///c:/xampp/htdocs/gestao_tutorial_ifal/Tutorial/SUAP/GestaoPessoas/TUT-RH-02-progressao-funcional-desempenho.md) |
+| `RH-03` | Programa de Gestão e Desempenho (PGD): Planos e Relatórios | Servidor PGD / Chefia | `Backlog` | `Tutorial/SUAP/GestaoPessoas/TUT-RH-03-pgd-teletrabalho.md` |
+| `RH-04` | Férias: Programação, Alteração e Homologação | Servidor / DGP | `Backlog` | `Tutorial/SUAP/GestaoPessoas/TUT-RH-04-programacao-ferias.md` |
+| `RH-05` | Desenvolvimento de Pessoal: PDP, RSC e Licença Capacitação | Servidor / DGP | `Backlog` | `Tutorial/SUAP/GestaoPessoas/TUT-RH-05-desenvolvimento-capacitacao.md` |
+| `RH-06` | Assentamento Funcional e Solicitação de Documentos | Servidor / DGP | `Backlog` | `Tutorial/SUAP/GestaoPessoas/TUT-RH-06-assentamento-funcional.md` |
+
+### 3.4 Outros Módulos do SUAP no Backlog
+- **Administração (`suap_admin`):** Almoxarifado, Patrimônio, Frota/Viagens, Compras, Contratos, Orçamento, Agendamento de Salas/Solenidades, Chaves, Estacionamento.
+- **Pesquisa e Inovação (`suap_pesquisa`):** Editais de Pesquisa, PIBIC, Currículo Lattes/CNPq, Laboratórios, Editora, Patentes.
+- **Extensão (`suap_extensao`):** Editais de Extensão, Estágios, Convênios, Egressos, Demandas da Comunidade.
+- **Serviço Social (`suap_social`):** Programas Sociais/Auxílios, Caracterização Socioeconômica, Restaurante Universitário.
+- **Saúde e Qualidade de Vida (`suap_saude`):** Prontuário Clínico Eletrônico, Atestados, Exames, Vacinas.
+- **Comunicação Social (`suap_comunicacao`):** Eventos Institucionais, Inscrições/Certificados, Enquetes, Clipping.
+- **Tecnologia da Informação (`suap_ti`):** Catálogo de Serviços de TI, Chamados, Erros/Demandas, Wi-Fi/Eduroam.

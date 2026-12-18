@@ -1,0 +1,39 @@
+# 00 — Memória Geral do Projeto & Contexto do Sistema
+
+> **Guia do Arquivo para o Desenvolvedor e a IA:**
+> - **Papel & Responsabilidade:** Estabelece a visão detalhada das rotinas existentes no sistema SIPAC/IFAL.
+> - **Conteúdo Abordado:** Mapeamento de processos e rotinas operacionais com base no ambiente `homologacao.ifal.edu.br/sipac` e acervos técnicos institucionais, visando à elaboração de tutoriais e manuais oficiais.
+> - **Como Incluir ou Alterar Critérios:** Adicione aqui apenas definições de contexto global que afetam todo o projeto (ex.: novos domínios, novos módulos no escopo, políticas gerais de versionamento).
+> - **O que NÃO deve ser incluído aqui:** Regras de negócio específicas (use `01`), regras visuais de telas (use `02`), requisitos de segurança (use `03`), rotinas de empacotamento (use `04`) ou status de tarefas (use `05`).
+> - **Histórico Detalhado:** Consulte `historico.md` para decisões cronológicas, atas e benchmarks.
+
+---
+
+## 1. Objetivo do Projeto
+Padronizar, documentar e estruturar manuais e tutoriais de uso operacional para o Sistema Integrado de Patrimônio, Administração e Contratos (SIPAC) do Instituto Federal de Alagoas (IFAL).
+
+---
+
+## 2. Módulos Oficiais no Escopo
+O projeto abrange 11 módulos operacionais prioritários:
+
+1. **Almoxarifado:** Gestão de estoque, requisições de almoxarifado, entradas, saídas e dispensas de materiais de consumo.
+2. **Catálogo de Materiais:** Padronização, busca, classificação e solicitação de inclusão de novos itens no catálogo.
+3. **Compras de Materiais:** Formalização de pedidos, requisições de compras e acompanhamento de aquisições.
+4. **Licitação:** Fases internas e externas, montagem de processos licitatórios e termos de referência no sistema.
+5. **Registro de Preço:** Adesões (carona), atas de registro de preços, gerenciamento e controle de saldos.
+6. **Contratos:** Gestão contratual, termos aditivos, apostilamentos, empenhos associados e fiscalização de contratos.
+7. **Liquidação de Despesa:** Atesto de notas fiscais, liquidação e rito financeiro de despesas.
+8. **Orçamento:** Distribuição orçamentária, descentralizações (NC), bloqueios e acompanhamento de dotação.
+9. **Patrimônio Móvel:** Tombamento, transferências, movimentação interna, baixa, inventário e termos de responsabilidade.
+10. **Protocolo:** Abertura, autuação, tramitação de processos e documentos eletrônicos, despachos e juntadas.
+11. **Transporte:** Solicitação de veículos, autorização de reserva, despacho de frota, diário de bordo e controle de multas.
+
+---
+
+## 3. Estrutura de Diretórios da Base
+- `/app`: Aplicação da Central de Busca interativa (`index.html`, indexador `busca.py` e base JSON).
+- `/Banco`: Modelos relacionais, mapeamento de tabelas ou scripts auxiliares de dados SIPAC.
+- `/Documentacao`: Arquitetura dos processos, fluxos em alto nível e políticas normativas.
+- `/Material de Terceiro`: Manuais, referências normativas e guias herdados de outras IFES/DTI.
+- `/Tutorial`: Manuais e tutoriais finais prontos para uso e consumo dos servidores do IFAL.

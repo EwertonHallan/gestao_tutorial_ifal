@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador Ágil de Tutoriais — SIPAC IFAL</title>
+  
+  <!-- Estilos Centralizados Externos -->
+  <link rel="stylesheet" href="estilo.css">
+
+  <!-- Dados Offline e Lógica de Busca Externa -->
+  <script src="sistemas.js?v=20261217b"></script>
+  <script src="busca.js?v=20261217b" defer></script>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo-badge">IFAL • SIPAC</div>
+    <h1>Central de Busca de Tutoriais & Dúvidas</h1>
+    <p class="subtitle">Localize procedimentos, caminhos nos menus, telas simuladas e tabelas do banco de dados</p>
+  </header>
+
+  <div class="search-box">
+    <!-- NÍVEL 1 & 2: SELEÇÃO HIERÁRQUICA (SISTEMA E MÓDULO) -->
+    <div class="hierarchy-filters">
+      <div class="filter-field">
+        <label for="selectSistema">🖥️ 1. Sistema Institucional:</label>
+        <select id="selectSistema" class="filter-select" onchange="aoMudarSistema()">
+          <option value="TODOS">Todos os Sistemas</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="selectModulo">📂 2. Módulo do Sistema:</label>
+        <select id="selectModulo" class="filter-select" onchange="aoMudarModulo()">
+          <option value="TODOS">Todos os Módulos</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- NÍVEL 3: BUSCA ESPECÍFICA POR TEXTO / ERRO / DÚVIDA -->
+    <div class="input-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Digite sua dúvida ou erro no sistema e módulo selecionados..." autofocus>
+      <button class="clear-btn" id="clearBtn">&times;</button>
+    </div>
+    
+    <div class="quick-tags-wrapper">
+      <span class="quick-tags-label" id="quickTagsLabel">Exemplos rápidos:</span>
+      <div class="quick-tags" id="quickTagsContainer">
+        <!-- Inserido dinamicamente via JavaScript conforme o módulo ativo -->
+      </div>
+    </div>
+  </div>
+
+  <div class="results-header">
+    <span id="resultsCount">Carregando tutoriais...</span>
+    <span id="activeFilter">Módulo: Patrimônio Móvel (11 Tutoriais)</span>
+  </div>
+
+  <div class="results-list" id="resultsList"></div>
+</div>
+
+</body>
+</html>

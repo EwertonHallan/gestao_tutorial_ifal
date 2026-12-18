@@ -1,0 +1,36 @@
+{
+  "sistemas": [
+    {
+      "id": "SIPAC",
+      "sigla": "SIPAC",
+      "nome": "SIPAC — Sistema Integrado de Patrimônio, Administração e Contratos",
+      "descricao": "Gestão de patrimônio móvel, compras, contratos, orçamento, transporte e almoxarifado do IFAL.",
+      "caminho_relativo": "Tutorial/SIPAC/",
+      "ativo": true
+    },
+    {
+      "id": "SIGRH",
+      "sigla": "SIGRH",
+      "nome": "SIGRH — Sistema Integrado de Gestão de Recursos Humanos",
+      "descricao": "Gestão da vida funcional, férias, ponto eletrônico, capacitações e progressões funcionais.",
+      "caminho_relativo": "Tutorial/SIGRH/",
+      "ativo": false
+    },
+    {
+      "id": "SIGADMIN",
+      "sigla": "SIGADMIN",
+      "nome": "SIGADMIN — Sistema Integrado de Gestão da Administração e Comunicação",
+      "descricao": "Módulo administrativo central para gestão de permissões, perfis, unidades e hierarquias.",
+      "caminho_relativo": "Tutorial/SIGADMIN/",
+      "ativo": true
+    },
+    {
+      "id": "SUAP",
+      "sigla": "SUAP",
+      "nome": "SUAP — Sistema Unificado de Administração Pública",
+      "descricao": "Plataforma de apoio a processos acadêmicos, pesquisa, extensão e assistência estudantil.",
+      "caminho_relativo": "Tutorial/SUAP/",
+      "ativo": true
+    }
+  ]
+}

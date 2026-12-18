@@ -1,0 +1,106 @@
+# 01 — Regras de Negócio & Diretrizes Operacionais (SIPAC / IFAL)
+
+> **Guia do Arquivo para o Desenvolvedor e a IA:**
+> - **Papel & Responsabilidade:** Centraliza as regras de negócio, fluxos normativos e validações operacionais que regem cada rotina no SIPAC.
+> - **Conteúdo Abordado:** Regras aplicáveis aos 11 módulos, legislação de suporte (ex.: Lei 14.133/2021, Instruções Normativas SEGES/ME, Decretos Federais) e regras de validação sistêmica.
+> - **Como Incluir ou Alterar Critérios:** Adicione regras específicas sob o cabeçalho de cada módulo correspondente.
+> - **O que NÃO deve ser incluído aqui:** Telas e layouts (use `02`), perfis de permissão bruta (use `03`), tutoriais finais (use `/Tutorial`) ou histórico cronológico (use `historico.md`).
+
+---
+
+## 1. Diretrizes Gerais Transversais
+1. **Exercício Financeiro e Vigência:** Operações que envolvem empenho, liquidação, saldo orçamentário ou contratos dependem do exercício corrente ou restos a pagar vigentes.
+2. **Público-Alvo e Titularidade de Operação:** Toda ação, solicitação ou trâmite no SIPAC é sempre executado por um **servidor ativo** ou por um **colaborador externo formalmente autorizado por um servidor ativo** (ex.: estagiários, bolsistas ou prestadores de apoio administrativo). A responsabilidade formal e legal pelos atos praticados por colaboradores externos permanece vinculada ao servidor ativo autorizador.
+3. **Conformidade Legal:**
+   - Compras, Licitações, Contratos e Atas seguem os parâmetros da Lei nº 14.133/2021 e normativas correlatas.
+   - Bens patrimoniais e desfazimento observam o Decreto nº 9.373/2018 e alterações.
+   - Gestão de documentos e processos eletrônicos atende ao Decreto nº 8.539/2015 e orientações do PEN/Conarq.
+4. **Hierarquia de Aprovação:** Toda requisição ou movimentação no SIPAC passa por etapas de: `Solicitação -> Autorização de Chefia -> Atendimento/Execução Setorial -> Confirmação/Recebimento`.
+
+---
+
+## 2. Regras Específicas por Módulo
+
+### 2.1 Almoxarifado
+- **Requisição de Material:** Unidades requisitam apenas itens disponíveis no catálogo vinculados ao estoque do almoxarifado correspondente ao seu campus/reitoria.
+- **Atendimento de Pedidos:** O atendimento pode ser total, parcial ou com recusa motivada.
+- **Dispensas de Estoque:** Devem ser registradas com baixa no momento físico da entrega dos insumos.
+
+### 2.2 Catálogo de Materiais
+- **Padronização:** Todo item deve estar associado a uma classe/grupo de material de consumo ou permanente padronizado (CATMAT/CATSER Federal).
+- **Inclusão de Novos Itens:** Exige justificativa técnica e validação prévia pelo setor de compras/catálogo para evitar duplicidade de cadastros.
+
+### 2.3 Compras de Materiais
+- **Planejamento de Compras:** Alinhamento prévio com o Plano de Contratações Anual (PCA).
+- **Consolidação de Demandas:** O setor de compras agrupa requisições setoriais em processos de aquisição consolidados.
+
+### 2.4 Licitação
+- **Fase Interna:** Elaboração de Termo de Referência (TR), Estudos Técnicos Preliminares (ETP), pesquisa de preços e reserva orçamentária prévia.
+- **Vínculo Processual:** Todo processo licitatório no SIPAC deve estar formalizado no Protocolo Eletrônico.
+
+### 2.5 Registro de Preço
+- **Controle de Saldo:** Impedimento de emissão de empenhos ou requisições acima do quantitativo registrado para o IFAL (gerenciador ou participante).
+- **Adesões ("Caronas"):** Validação de autorização prévia pelo órgão gerenciador e observância aos limites legais de adesão.
+
+### 2.6 Contratos
+- **Designação de Fiscais:** Obrigatoriedade de registro de portaria de fiscalização (titular e substituto) no sistema.
+- **Aditivos e Apostilamentos:** Devem ser vinculados ao contrato original mantendo o histórico de valores e vigência.
+
+### 2.7 Liquidação de Despesa
+- **Atesto Obrigatório:** A nota fiscal deve ser atestada pelo fiscal do contrato ou responsável pelo recebimento do material/serviço antes da liquidação.
+- **Retenções Tributárias:** Mapeamento obrigatório de alíquotas de tributos federais e municipais antes do envio para pagamento.
+
+### 2.8 Orçamento
+- **Crédito Disponível:** Não é permitida a geração de requisições de empenho sem disponibilidade orçamentária na dotação/célula orçamentária indicada.
+- **Descentralizações (NC):** Registros de transferências entre Reitoria e Campi devem registrar a finalidade específica.
+
+### 2.9 Patrimônio Móvel
+- **Tombamento:** Todo bem permanente adquirido deve ser tombado fisicamente com plaqueta/código de barras e cadastrado no sistema antes de ser alocado.
+- **Termo de Responsabilidade:** Movimentações entre servidores ou setores exigem emissão e assinatura do Termo de Responsabilidade/Transferência.
+- **Inventário:** Realização periódica com conciliação entre estoque físico e registro sistêmico.
+
+### 2.10 Protocolo
+- **Classificação Arquivística:** Documentos e processos devem ser classificados conforme a Tabela de Temporalidade e Código de Assuntos do CONARQ.
+- **Despachos e Assinatura Eletrônica:** Despachos oficiais devem ser assinados digitalmente pelos servidores autorizados conforme a alçada.
+
+### 2.11 Transporte
+- **Solicitação Antecipada:** Pedidos de reserva de veículo devem respeitar prazo mínimo institucional antes da data da viagem.
+- **Condutor e Habilitação:** Todo condutor deve estar previamente cadastrado com CNH válida compatível com a categoria do veículo.
+- **Diário de Bordo:** Registro obrigatório de quilometragem de saída/retorno e termo de ocorrência/multa quando aplicável.
+
+### 2.12 SUAP — Documentos e Processos Eletrônicos (Apensamento, Anexação e Emissão de PDF)
+- **Caminho Oficial no Menu:** `SUAP > Documentos Eletrônicos > Processos Eletrônicos > Processos` (`/admin/processo_eletronico/processo/?opcao=1`).
+- **Conceito de Apensamento (`Apensar Processo`):** União **provisória/temporária** de um ou mais processos acessórios a um **Processo Principal**, visando tramitação conjunta quando há dependência ou conexão temática, preservando a numeração única (NUP), a independência documental e a autonomia de cada processo. Pode ser revertido a qualquer momento via **Desapensar Processo**.
+- **Pré-requisitos Obrigatórios para Apensar no SUAP:**
+  1. Ambos os processos (principal e acessório) devem estar com status **`Em trâmite`**;
+  2. Ambos devem estar localizados fisicamente no **mesmo setor atual** (já recebidos pelo setor do operador, sem trâmite pendente de recebimento);
+  3. Compatibilidade de **Nível de Acesso** (processos sigilosos/restritos exigem mesmo grau de sigilo);
+  4. Nenhum dos processos pode possuir solicitações pendentes de juntada/ciência em aberto;
+  5. O processo a ser apensado não pode já estar anexado ou ser processo principal de outro apensamento.
+- **Comportamento Pós-Apensamento:**
+  - Gera automaticamente o registro de **Termo de Apensamento** no histórico de ações de ambos os processos.
+  - O processo apensado exibe aviso no topo indicando seu vínculo ao processo principal e **não pode ser tramitado isoladamente** (toda movimentação feita no Processo Principal arrasta automaticamente os processos apensados).
+- **Regra Crítica de Emissão de PDF em Processos Apensados vs. Anexados:**
+  - Ao acionar **Imprimir Processo Completo / Fazer Download do Processo (PDF)** no processo principal, o SUAP emite o PDF contendo **exclusivamente as peças e documentos pertencentes ao próprio processo principal** (e o respectivo registro de apensamento).
+  - Por se tratar de união temporária em que cada processo mantém sua autonomia, **o PDF do processo principal NÃO mescla nem incorpora automaticamente os documentos internos dos processos apensados em um único arquivo PDF**.
+  - Para gerar/baixar o PDF das peças de um processo apensado, o servidor deve acessar a aba **Processos Apensados, Anexados e Relacionados** do processo principal, clicar no link/lupa do processo apensado desejado e acionar **Imprimir Processo Completo (PDF)** diretamente nele (ou optar pela **Anexação**, caso a necessidade administrativa seja a fusão definitiva e irreversível dos processos em um único caderno processual).
+
+### 2.13 SUAP — Anexação de Processos Eletrônicos (`Juntada por Anexação`)
+- **Embasamento Teórico e Normativo:**
+  1. **Portaria Interministerial MJ/MPDG nº 1.677, de 7 de outubro de 2015** (Anexo — Procedimentos Gerais para o Desenvolvimento de Atividades de Protocolo nos Órgãos e Entidades da Administração Pública Federal, item 2.9 — *Juntada de Processos*): define a **Juntada por Anexação** como a *"união definitiva e irreversível de um ou mais processos a um outro processo (considerado principal), desde que pertencentes a um mesmo interessado e que contenham o mesmo assunto"*, determinando que o processo mais recente seja anexado ao mais antigo e passe a compor um único corpo processual.
+  2. **Decreto nº 8.539, de 8 de outubro de 2015:** regulamenta o uso do meio eletrônico para a realização do processo administrativo no âmbito da Administração Pública Federal (Processo Eletrônico Nacional — PEN).
+  3. **CONARQ (Dicionário Brasileiro de Terminologia Arquivística / e-ARQ Brasil):** estabelece que, na juntada por anexação, o processo acessório perde a sua autonomia, encerra sua tramitação isolada e passa a integrar perpetuamente os autos do processo principal.
+- **Regras e Pré-requisitos Obrigatórios para Anexar no SUAP (`/processo_eletronico/anexar_processos/<id>/`):**
+  1. **Caráter Definitivo e Irreversível:** A anexação no SUAP **NÃO pode ser desfeita** (não existe botão "Desanexar Processo"). Se a união for apenas temporária para análise conjunta, deve-se utilizar o **Apensamento**.
+  2. **Posse no Mesmo Setor e Status `Em trâmite`:** Tanto o Processo Principal quanto o Processo a ser Anexado devem estar com status **`Em trâmite`** (`status=1`) e recebidos fisicamente no **mesmo setor atual** do servidor operador.
+  3. **Regra da Antiguidade (Mais Antigo = Principal | Mais Recente = Anexado):** O Processo Principal deve possuir data de autuação **anterior (mais antigo)** à do processo que será anexado (mais recente).
+  4. **Identidade de Interessado, Assunto e Nível de Acesso:** Devem tratar do mesmo interessado/assunto (continuidade processual) e possuir níveis de acesso/sigilo compatíveis.
+  5. **Ausência de Apensamentos ou Pendências no Processo Acessório:** O processo que será anexado **não pode estar apensado nem possuir processos apensados a ele**, nem ter solicitações pendentes. Caso o processo acessório esteja apensado, o servidor deve **primeiro realizar o Desapensamento** (justificando que será anexado por continuidade) e, em seguida, executar a **Anexação**.
+  6. **Assinatura Eletrônica Obrigatória:** No momento da anexação, o servidor informa a **Justificativa** e assina eletronicamente (selecionando Cargo/Função e digitando a Senha do SUAP) o **`Termo de Juntada por Anexação`**, que é gerado e inserido automaticamente na árvore do processo principal.
+- **Comportamento Pós-Criação e Emissão de PDF na Anexação:**
+  - **Mudança de Situação:** O processo acessório muda imediatamente para a situação **`Anexado`** (`status=5`, badge `Anexado`), exibindo na consulta: `<NUP_ACESSORIO> (Anexado ao processo <NUP_PRINCIPAL>)`.
+  - **Redirecionamento Automático:** Ao clicar ou tentar abrir o processo anexado, o SUAP redireciona automaticamente para a tela de visualização do **Processo Principal**.
+  - **Incorporação Documental na Linha do Tempo:** O `Termo de Juntada por Anexação` e **todos os documentos pertencentes ao processo anexado** são incorporados diretamente na árvore/linha do tempo do Processo Principal sob o divisor `Documentos anexados pelo Processo <NUP> em <Data/Hora>`.
+  - **Emissão de PDF Unificado:** Diferentemente do Apensamento, na **Anexação**, ao clicar em **Visualizar/Baixar Processo (Imprimir Processo Completo em PDF)** no Processo Principal, **o SUAP gera um único arquivo PDF consolidado contendo todas as peças do Processo Principal + o Termo de Juntada por Anexação + todos os documentos do(s) processo(s) anexado(s)** em sequência cronológica contínua.
+
+

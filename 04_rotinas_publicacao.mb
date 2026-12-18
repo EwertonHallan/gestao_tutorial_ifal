@@ -1,0 +1,123 @@
+# 04 — Rotinas de Publicação, Empacotamento & Estrutura de Manuais
+
+> **Guia do Arquivo para o Desenvolvedor e a IA:**
+> - **Papel & Responsabilidade:** Define as regras de ciclo de vida, estrutura de diretórios, nomenclatura de arquivos e critérios de qualidade para a publicação dos tutoriais do SIPAC.
+> - **Conteúdo Abordado:** Template obrigatório de manuais, padrão de versionamento de documentos e rotinas de exportação.
+> - **Como Incluir ou Alterar Critérios:** Adicione novos modelos de documentos ou parâmetros de empacotamento nesta seção.
+
+---
+
+## 1. Padrão de Nomenclatura e Diretórios por Sistema
+Os tutoriais na pasta `/Tutorial` devem ser organizados hierarquicamente por **Sistema Institucional** e **Módulo**:
+
+```
+Tutorial/
+├── SIPAC/
+│   ├── Almoxarifado/
+│   │   ├── TUT-ALM-01-requisicao-material.md
+│   │   └── TUT-ALM-02-atendimento-requisicao.md
+│   ├── Patrimonio/
+│   │   ├── TUT-PAT-01-tombamento-manual.md
+│   │   └── TUT-PAT-02-transferencia-bens.md
+│   ├── Transporte/
+│   │   ├── TUT-TRA-01-cadastrar-frota-motorista.md
+│   │   └── TUT-TRA-02-solicitar-reserva-veiculo.md
+│   └── imagens/
+├── SIGRH/
+│   ├── Ferias/
+│   └── Ponto/
+├── SIGADMIN/
+│   └── Permissoes/
+└── SUAP/
+    └── Academico/
+```
+
+- **Prefixo do Tutorial:** `TUT-<SIGLA_MODULO>-<NUMERO_SEQUENCIAL>-<nome-amigavel>.md`
+- **Sistemas Suportados:** `SIPAC`, `SIGRH`, `SIGADMIN`, `SUAP` (configurados dinamicamente em `app/sistemas.json`).
+- **Siglas Oficiais dos Módulos SIPAC:**
+  - `ALM`: Almoxarifado
+  - `CAT`: Catálogo de Materiais
+  - `CMP`: Compras de Materiais
+  - `LIC`: Licitação
+  - `ARP`: Registro de Preço
+  - `CON`: Contratos
+  - `LIQ`: Liquidação de Despesa
+  - `ORC`: Orçamento
+  - `PAT`: Patrimônio Móvel
+  - `PRO`: Protocolo
+  - `TRA`: Transporte
+
+---
+
+## 2. Template Obrigatório de Cada Tutorial
+
+Todo arquivo gerado na pasta `/Tutorial` deve seguir este esqueleto estrutural:
+
+```markdown
+# [Módulo] — [Nome da Rotina / Processo]
+
+## 1. Identificação da Rotina
+- **Código:** TUT-[SIGLA]-[NUM]
+- **Módulo SIPAC:** [Nome do Módulo]
+- **Perfil Exigido:** [Perfil do Usuário, ex.: Servidor Requisitante / Gestor de Frota]
+- **Versão do Sistema / Data:** [Data de Atualização]
+
+## 2. Objetivo
+[Breve resumo de 1 ou 2 parágrafos explicando o propósito da rotina e seu impacto].
+
+## 3. Pré-requisitos
+- [Pré-requisito 1, ex.: Estar cadastrado como condutor]
+- [Pré-requisito 2, ex.: Ter saldo orçamentário na dotação]
+
+## 4. Diagrama de Fluxo (Mermaid)
+```mermaid
+graph TD
+    A[Início: Acessar Menu] --> B[Preencher Dados]
+    B --> C{Chefia Autorizou?}
+    C -->|Sim| D[Atendimento pelo Setor]
+    C -->|Não| E[Devolver com Justificativa]
+```
+
+## 5. Caminho no Sistema
+> **SIPAC** > **Módulos** > **[Nome do Menu]** > **[Nome do Submenu]** > **[Ação]**
+
+## 6. Passo a Passo Ilustrado
+
+### Passo 1 — Acesso à Funcionalidade
+[Descrição clara do passo com botões e campos destacados em negrito].
+![Tela de Acesso](imagens/[modulo]/exemplo_passo01.png)
+
+### Passo 2 — Preenchimento dos Campos
+| Campo | Obrigatório? | Descrição / Instrução |
+| :--- | :---: | :--- |
+| **Nome do Campo** | Sim | Instrução de preenchimento |
+
+### Passo 3 — Finalização e Comprovante
+[Orientações sobre confirmação, emissão de comprovante e número de protocolo gerado].
+
+## 7. Perguntas Frequentes & Erros Comuns
+- **P: O que fazer se a mensagem "Sem saldo disponível" for exibida?**
+  - **R:** Procure a unidade orçamentária do seu campus para solicitar remanejamento ou dotação.
+
+## 8. Legislação & Normativas Vinculadas
+- [Portaria / Instrução Normativa aplicável]
+```
+
+---
+
+## 3. Diretrizes de Apresentação Visual & Exportação em PDF
+1. **Interface Interativa do Usuário (`/app`):**
+   - Os tutoriais devem ser disponibilizados tanto em formato técnico Markdown (`/Tutorial`) quanto na interface web interativa (`/app/tutorial.html`), com simulação fiel das telas do SIPAC e exemplos de valores válidos.
+2. **Exportação e Geração de PDF:**
+   - A interface web deve conter folha de estilos `@media print` otimizada para permitir a emissão direta de apostilas e manuais em PDF limpo via navegador (eliminando botões de ação e ajustando quebras de página).
+   - O documento impresso/PDF deve conter a tela do SIPAC, a tabela de campos preenchidos e a resolução de dúvidas/erros frequentes.
+
+---
+
+## 4. Critérios de Aceite para Conclusão de um Tutorial
+Um tutorial só é marcado como `Concluído` no `05_tarefas_backlog.mb` após atender a:
+1. Todos os passos testados e verificados.
+2. Nomenclatura dos botões e menus idêntica à interface do SIPAC.
+3. Tratamento de mensagens de erro comuns e dúvidas recorrentes.
+4. Anonimização total de dados conforme a LGPD.
+
