@@ -429,6 +429,97 @@ const FLUXOS = {
         proximo: 0
       }
     ]
+  },
+  "TUT-PAT-13": {
+    titulo: "TUT-PAT-13 — Alteração de Material e Grupo de Material de Bem Tombado",
+    caminho: "SIPAC > Módulos > Patrimônio Móvel > Gerência > Alterações > Bem",
+    passos: [
+      {
+        nome: "Passo 1: Consultar Material no Catálogo",
+        telaTitulo: "Patrimônio Móvel > Cadastros > Material > Consultar Material",
+        instrucao: "Antes de alterar o bem ou abrir chamado técnico, localize no Catálogo o código exato do Material pertencente ao Grupo de Material de destino (ex.: 5210000000137 — TABULEIRO, Grupo 5210).",
+        imagensTela: [
+          {
+            src: "../Tutorial/SIPAC/imagens/tut_pat_13/patrimonio_alterar_grupo_material_passo05_consultar_material_catalogo.png",
+            legenda: "Tela real do SIPAC — Detalhes do Material 5210000000137 (TABULEIRO) confirmando o Grupo de Material 5210 - APARELHOS E EQUIP. PARA ESPORTES E DIVERSOES."
+          }
+        ],
+        campos: [
+          { label: "Código do Material", tipo: "text", obrigatorio: true, valor: "5210000000137", ajuda: "O Grupo de Material é herdado automaticamente do Material vinculado ao bem.", exemplo: "5210000000137 (ID 1653636614)", colBanco: "comum.material.codigo" },
+          { label: "Grupo de Material", tipo: "text", obrigatorio: true, valor: "5210 - APARELHOS E EQUIP. PARA ESPORTES E DIVERSOES", ajuda: "Grupo contábil de destino associado ao material no catálogo.", exemplo: "5210", colBanco: "comum.material.id_grupo_material" }
+        ],
+        alerta: "No SIPAC não se altera o Grupo de Material isoladamente: altera-se o Material do bem para um item do grupo correto.",
+        proximo: 1
+      },
+      {
+        nome: "Passo 2: Menu Gerência > Alterações > Bem",
+        telaTitulo: "Módulo de Patrimônio Móvel > Gerência > Alterações > Bem",
+        instrucao: "Acesse a aba Gerência do Módulo de Patrimônio Móvel e clique em Alterações > Bem.",
+        imagensTela: [
+          {
+            src: "../Tutorial/SIPAC/imagens/tut_pat_13/patrimonio_alterar_grupo_material_passo01_menu_gerencia_alterar_bem.png",
+            legenda: "Tela real do SIPAC — Aba Gerência no Módulo de Patrimônio Móvel exibindo a seção Alterações > Bem."
+          }
+        ],
+        campos: [
+          { label: "Caminho de Menu", tipo: "text", obrigatorio: true, valor: "Patrimônio Móvel > Gerência > Alterações > Bem", ajuda: "Tela oficial para edição de dados cadastrais de bens já tombados.", exemplo: "Gerência > Alterações > Bem", colBanco: "patrimonio.bem" }
+        ],
+        alerta: "É necessário perfil de Gestor de Patrimônio para acessar Alterações > Bem.",
+        proximo: 2
+      },
+      {
+        nome: "Passo 3: Buscar Faixa de Tombamento",
+        telaTitulo: "Patrimônio Móvel > Alterar Bem (Consulta por Faixa de Tombamento)",
+        instrucao: "Pesquise pela Faixa de Tombamento (ex.: 210315 a 210317) para localizar os bens da unidade solicitante (COOR DE SUPRIMENTOS/CVIC — Campus Viçosa) e clique em Alterar Bem.",
+        imagensTela: [
+          {
+            src: "../Tutorial/SIPAC/imagens/tut_pat_13/patrimonio_alterar_grupo_material_passo02_consultar_bem_faixa.png",
+            legenda: "Tela real do SIPAC — Busca pela faixa 210315 a 210317 retornando os 3 bens do Campus Viçosa com Grupo de Material 5210."
+          }
+        ],
+        campos: [
+          { label: "Faixa de Tombamento", tipo: "text", obrigatorio: true, valor: "0000210315 a 0000210317", ajuda: "Informe o número inicial e final de tombamento dos bens solicitados.", exemplo: "210315 a 210317", colBanco: "patrimonio.bem.num_tombamento" },
+          { label: "Unidade Responsável", tipo: "text", obrigatorio: false, valor: "COOR DE SUPRIMENTOS/CVIC (Campus Viçosa)", ajuda: "Confirme a unidade detentora e o Termo de Responsabilidade (ex.: 1265/2026).", exemplo: "COOR DE SUPRIMENTOS/CVIC", colBanco: "patrimonio.bem.id_unidade_responsavel" }
+        ],
+        alerta: "Clique no ícone Alterar Bem à direita da linha do bem desejado.",
+        proximo: 3
+      },
+      {
+        nome: "Passo 4: Cenário A — Material Editável (Outros Tipos)",
+        telaTitulo: "Alterar Bem — Tipo de Aquisição OUTROS TIPOS DE ENTRADA (Material Editável)",
+        instrucao: "Em bens tombados como OUTROS TIPOS DE ENTRADA, o campo Material fica editável (autocomplete): informe o novo código/nome (ex.: 5210000000137), confira os descritores e clique em [Continuar >>].",
+        imagensTela: [
+          {
+            src: "../Tutorial/SIPAC/imagens/tut_pat_13/patrimonio_alterar_grupo_material_passo03_alterar_bem_editavel.png",
+            legenda: "Tela real do SIPAC — Edição do bem 0000210315 (OUTROS TIPOS DE ENTRADA) com o campo Material editável (TABULEIRO - 5210000000137)."
+          }
+        ],
+        campos: [
+          { label: "Tipo de Aquisição", tipo: "text", obrigatorio: false, valor: "OUTROS TIPOS DE ENTRADA", ajuda: "Neste tipo de entrada, o SIPAC libera o campo Material para edição direta na tela.", exemplo: "OUTROS TIPOS DE ENTRADA", colBanco: "patrimonio.bem.id_tipo_entrada" },
+          { label: "Material *", tipo: "text", obrigatorio: true, valor: "TABULEIRO (5210000000137)", ajuda: "Digite o código do novo material e selecione no autocomplete para atualizar automaticamente o Grupo de Material.", exemplo: "5210000000137", colBanco: "patrimonio.bem.id_material" }
+        ],
+        alerta: "Se o bem também possuir item vinculado em Nota Fiscal na Liquidação, a alteração precisa ser sincronizada em liquidacao.item_nota_fiscal (veja Passo 5).",
+        proximo: 4
+      },
+      {
+        nome: "Passo 5: Cenário B — Bloqueado (Empenho / NF + SQL DTI)",
+        telaTitulo: "Alterar Bem — Tipo EMPENHO (Material Bloqueado) & Sincronismo em Banco",
+        instrucao: "Em bens tombados por EMPENHO (vinculados a Nota Fiscal liquidada), o campo Material aparece somente leitura. Nesses casos, avalie anular o tombamento ou abra chamado à DTI/ESIG para atualização sincronizada em patrimonio.bem e liquidacao.item_nota_fiscal (com script de backup).",
+        imagensTela: [
+          {
+            src: "../Tutorial/SIPAC/imagens/tut_pat_13/patrimonio_alterar_grupo_material_passo04_alterar_bem_empenho_bloqueado.png",
+            legenda: "Tela real do SIPAC — Edição do bem 0000209002 (EMPENHO) demonstrando o campo Material bloqueado (somente leitura) com datas de Emissão e Atesto de NF."
+          }
+        ],
+        campos: [
+          { label: "Tabela Patrimônio (SQL DTI)", tipo: "text", obrigatorio: true, valor: "UPDATE patrimonio.bem SET id_material = 1653636614 WHERE id IN (691683, 691684, 691685)", ajuda: "Atualiza o vínculo de material (e grupo de material) dos bens tombados 210315, 210316 e 210317.", exemplo: "id_material = 1653636614", colBanco: "patrimonio.bem.id_material" },
+          { label: "Tabela Liquidação / NF (SQL DTI)", tipo: "text", obrigatorio: true, valor: "UPDATE liquidacao.item_nota_fiscal SET id_material = 1653636614 WHERE id IN (65669, 65670, 66088)", ajuda: "Mantém a integridade contábil sincronizando o material nos itens das notas fiscais liquidadas.", exemplo: "liquidacao.item_nota_fiscal.id_material", colBanco: "liquidacao.item_nota_fiscal.id_material" },
+          { label: "Backup / Rollback Obrigatório", tipo: "textarea", obrigatorio: true, valor: "Guardar o id_material original (ex.: 1653829648) em script de rollback antes da execução em produção.", ajuda: "Permite reversão segura caso a contabilidade identifique divergência no RMB.", exemplo: "id_material anterior = 1653829648", colBanco: "patrimonio.bem.id_material" }
+        ],
+        alerta: "Nunca atualize apenas patrimonio.bem quando o bem estiver ligado a uma Nota Fiscal: sincronize sempre liquidacao.item_nota_fiscal e gere script de backup.",
+        proximo: 0
+      }
+    ]
   }
 ,
   "TUT-TRA-01": {
@@ -4621,6 +4712,88 @@ const MANUAIS = {
         campos: [],
         botoes: [],
         anotacao: "Após clicar em [Alterar Responsável], o problema estará resolvido. Faça este mesmo procedimento para as demais localidades."
+      }
+    ]
+  },
+  "TUT-PAT-13": {
+    codigo: "TUT-PAT-13",
+    tituloDoc: "Roteiro Operacional do Módulo de Patrimônio Móvel",
+    subtituloDoc: "Alteração de Material e Grupo de Material de Bem Tombado",
+    versaoDoc: "Versão SIPAC IFAL • Atualizado 18/12/2026 (Telas Reais)",
+    documentoBase: "Alteração de Bem e Sincronismo com Liquidação (NF) — SIPAC / IFAL",
+    nomeFluxo: "Alterar Material / Grupo de Material de Bem Tombado (Interface vs. Chamado Técnico DTI/ESIG)",
+    descricao: "Orienta os gestores patrimoniais e a equipe técnica (DTI) sobre como alterar o Material e o Grupo de Material de bens já tombados, diferenciando bens de Outros Tipos de Entrada (editáveis na tela Alterar Bem) de bens de Empenho/Nota Fiscal (campo bloqueado, exigindo anulação ou ajuste sincronizado em patrimonio.bem e liquidacao.item_nota_fiscal).",
+    acesso: "SIPAC → Módulos → Patrimônio Móvel → Gerência → Alterações → Bem",
+    passos: [
+      {
+        instrucao: "Confirme no catálogo do SIPAC (<strong>Cadastros → Material → Consultar Material</strong>) o código exato do <strong>Material de destino</strong> pertencente ao <strong>Grupo de Material</strong> correto (ex.: <code>5210000000137 — TABULEIRO</code>, Grupo <code>5210 - APARELHOS E EQUIP. PARA ESPORTES E DIVERSOES</code>):",
+        telaTitulo: "Patrimônio Móvel > Cadastros > Material > Consultar Material",
+        crumbs: "SIPAC > Módulos > Patrimônio Móvel > Cadastros > Material > Consultar Material",
+        imagensTela: [
+          {
+            src: "../Tutorial/SIPAC/imagens/tut_pat_13/patrimonio_alterar_grupo_material_passo05_consultar_material_catalogo.png",
+            legenda: "Tela real do SIPAC — Ficha do Material 5210000000137 confirmando o Grupo de Material 5210."
+          }
+        ],
+        campos: [],
+        botoes: [],
+        anotacao: "O Grupo de Material não é alterado diretamente no bem: ele é herdado do Material (patrimonio.bem.id_material) associado ao tombamento."
+      },
+      {
+        instrucao: "No menu principal do <strong>Módulo de Patrimônio Móvel</strong>, acesse a aba <strong>Gerência</strong> e clique em <strong>Alterações → Bem</strong>:",
+        telaTitulo: "Módulo de Patrimônio Móvel > Gerência > Alterações > Bem",
+        crumbs: "SIPAC > Módulos > Patrimônio Móvel > Gerência > Alterações > Bem",
+        imagensTela: [
+          {
+            src: "../Tutorial/SIPAC/imagens/tut_pat_13/patrimonio_alterar_grupo_material_passo01_menu_gerencia_alterar_bem.png",
+            legenda: "Tela real do SIPAC — Aba Gerência exibindo o atalho Alterações > Bem."
+          }
+        ],
+        campos: [],
+        botoes: [],
+        anotacao: "Esta é a tela oficial para consultar e editar dados de bens já tombados no SIPAC."
+      },
+      {
+        instrucao: "Pesquise os bens pela <strong>Faixa de Tombamento</strong> (ex.: <code>210315</code> a <code>210317</code> — Campus Viçosa), confira o <strong>Grupo de Material</strong> atual e clique no ícone <strong>Alterar Bem</strong> à direita da linha:",
+        telaTitulo: "Patrimônio Móvel > Alterar Bem (Bens Encontrados)",
+        crumbs: "SIPAC > Módulos > Patrimônio Móvel > Gerência > Alterações > Bem",
+        imagensTela: [
+          {
+            src: "../Tutorial/SIPAC/imagens/tut_pat_13/patrimonio_alterar_grupo_material_passo02_consultar_bem_faixa.png",
+            legenda: "Tela real do SIPAC — Listagem dos bens 0000210315, 0000210316 e 0000210317 (COOR DE SUPRIMENTOS/CVIC)."
+          }
+        ],
+        campos: [],
+        botoes: [],
+        anotacao: "Ao abrir a tela de edição do bem, observe o campo 'Tipo de Aquisição' para saber se o Material pode ser alterado diretamente pela interface."
+      },
+      {
+        instrucao: "<strong>Cenário A — Tipo de Aquisição <code>OUTROS TIPOS DE ENTRADA</code>:</strong> o campo <strong>Material</strong> aparece <strong>editável</strong> (autocomplete). Digite o código do novo material (<code>5210000000137</code>), selecione na lista suspensa para atualizar o Grupo de Material e os Descritores, e clique em <strong>[Continuar &gt;&gt;]</strong>:",
+        telaTitulo: "Alterar Bem — Campo Material Editável (Outros Tipos de Entrada)",
+        crumbs: "SIPAC > Módulos > Patrimônio Móvel > Gerência > Alterações > Bem",
+        imagensTela: [
+          {
+            src: "../Tutorial/SIPAC/imagens/tut_pat_13/patrimonio_alterar_grupo_material_passo03_alterar_bem_editavel.png",
+            legenda: "Tela real do SIPAC — Edição do bem 0000210315 com o campo Material editável (TABULEIRO - 5210000000137)."
+          }
+        ],
+        campos: [],
+        botoes: [],
+        anotacao: "Se o bem também possuir registro de Nota Fiscal na Liquidação que precise ser ajustado em conjunto, prossiga com o fluxo técnico do Passo 5."
+      },
+      {
+        instrucao: "<strong>Cenário B — Tipo de Aquisição <code>EMPENHO</code> (vinculado a Nota Fiscal):</strong> o campo <strong>Material</strong> aparece <strong>bloqueado (somente leitura)</strong>. Nesses casos, avalie anular o tombamento (se mês aberto) ou abra chamado técnico à <strong>DTI / ESIG</strong> informando os tombamentos e o código do material de destino para atualização sincronizada em <code>patrimonio.bem</code> e <code>liquidacao.item_nota_fiscal</code> (sempre com script de backup/rollback):",
+        telaTitulo: "Alterar Bem — Campo Material Bloqueado (Empenho / Nota Fiscal)",
+        crumbs: "SIPAC > Módulos > Patrimônio Móvel > Gerência > Alterações > Bem",
+        imagensTela: [
+          {
+            src: "../Tutorial/SIPAC/imagens/tut_pat_13/patrimonio_alterar_grupo_material_passo04_alterar_bem_empenho_bloqueado.png",
+            legenda: "Tela real do SIPAC — Edição de bem de Empenho (0000209002) exibindo o campo Material bloqueado somente leitura."
+          }
+        ],
+        campos: [],
+        botoes: [],
+        anotacao: "Referência técnica (DTI/ESIG): atualizar id_material em patrimonio.bem (ex.: ids 691683–691685) E em liquidacao.item_nota_fiscal (ex.: ids 65669, 65670, 66088) para o novo id_material (1653636614), mantendo o script de backup com o id_material anterior (1653829648)."
       }
     ]
   }

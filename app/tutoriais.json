@@ -506,6 +506,23 @@
       "resumo": "Orientar os gestores patrimoniais e comissões de inventário do Instituto Federal de Alagoas (IFAL) sobre como **identificar e ajustar o Responsável pela Localidade (Local)** quando, durante o **Levantamento Patrimonial (Inventário)**, a localidade aparece sem responsável ativo ou..."
     },
     {
+      "codigo": "TUT-PAT-13",
+      "modulo_id": "patrimonio",
+      "arquivo": "TUT-PAT-13-alteracao-material-grupo-material-bem.md",
+      "titulo": "Patrimônio Móvel — Alteração de Material e Grupo de Material de Bem Tombado",
+      "caminho_sipac": "**Módulos** > **Patrimônio Móvel** > **Gerência** > **Alterações** > **Bem**",
+      "tags": [
+        "tut-pat-13",
+        "sipac",
+        "patrimonio"
+      ],
+      "erros": [
+        "Existe um campo \"Grupo de Material\" para trocar diretamente no bem? ** Não. O Grupo de Material é determinado automaticamente pelo **Material** associado ao bem. Para corrigir o grupo, altera-se o **Material** do bem para um item do catálogo pertencente ao grupo desejado.",
+        "Por que em alguns bens o campo `Material` aparece editável e em outros aparece bloqueado? ** Depende do **Tipo de Aquisição**. Bens tombados por `OUTROS TIPOS DE ENTRADA` permitem edição do campo `Material` na tela `Gerência > Alterações > Bem`. Já bens tombados via `EMPENHO` (com Nota Fiscal liquidada) bloqueiam o campo na interface para evitar inconsistência contábil, exigindo anulação do tombamento ou ajuste técnico sincronizado em `patrimonio.bem` e `liquidacao.item_nota_fiscal`."
+      ],
+      "resumo": "Orientar os gestores patrimoniais e a equipe técnica (DTI) do Instituto Federal de Alagoas (IFAL) sobre como **alterar o Material e, consequentemente, o Grupo de Material** associado a bens patrimoniais já tombados (ex.: solicitação do Campus Viçosa para ajuste do grupo de materi..."
+    },
+    {
       "codigo": "TUT-PRO-01",
       "modulo_id": "protocolo",
       "arquivo": "TUT-PRO-01-autuar-processo.md",

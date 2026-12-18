@@ -19,7 +19,8 @@ const EXEMPLOS_POR_MODULO = {
     { termo: "transferir bem para outra sala", rotulo: "Transferir sala" },
     { termo: "acautelamento notebook", rotulo: "Acautelar notebook" },
     { termo: "RMB analitico sintetico", rotulo: "RMB Contábil" },
-    { termo: "responsavel localidade vigencia", rotulo: "Responsável por Localidade" }
+    { termo: "responsavel localidade vigencia", rotulo: "Responsável por Localidade" },
+    { termo: "alterar grupo de material bem", rotulo: "Alterar Grupo de Material" }
   ],
   "Transporte": [
     { termo: "cadastrar frota", rotulo: "Cadastrar frota" },

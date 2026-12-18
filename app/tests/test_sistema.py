@@ -613,6 +613,65 @@ class TesteCenariosNegocio(unittest.TestCase):
         self.assertIn("Localidade", d["acesso"])
         self.assertTrue(d["temColBanco"], "TUT-PAT-12 (SIPAC) deve possuir mapeamento colBanco")
 
+    def test_10_cenario_sipac_tut_pat_13_alteracao_grupo_material(self):
+        """
+        Valida o tutorial de Alteração de Material e Grupo de Material de Bem Tombado (TUT-PAT-13):
+        1. Presença em MANUAIS e FLUXOS com 5 etapas ilustradas com as 5 capturas reais do SIPAC.
+        2. Existência física de todas as imagens referenciadas em imagensTela.
+        3. Presença de colunas de banco (colBanco) incluindo patrimonio.bem e liquidacao.item_nota_fiscal.
+        """
+        caminho_js = (APP_DIR / "dados_tutoriais.js").as_posix()
+        node_script = f"""
+        const {{ MANUAIS, FLUXOS }} = require('{caminho_js}');
+        const m = MANUAIS['TUT-PAT-13'];
+        const f = FLUXOS['TUT-PAT-13'];
+
+        let colsBanco = [];
+        let imagensManual = [];
+        let imagensFluxo = [];
+        if (m && Array.isArray(m.passos)) {{
+            m.passos.forEach(p => {{
+                (p.imagensTela || []).forEach(img => imagensManual.push(img.src));
+            }});
+        }}
+        if (f && Array.isArray(f.passos)) {{
+            f.passos.forEach(p => {{
+                (p.imagensTela || []).forEach(img => imagensFluxo.push(img.src));
+                (p.campos || []).forEach(c => {{
+                    if (c.colBanco) colsBanco.push(c.colBanco);
+                }});
+            }});
+        }}
+
+        console.log(JSON.stringify({{
+            manualExiste: !!m,
+            fluxoExiste: !!f,
+            qtdPassosManual: m ? m.passos.length : 0,
+            qtdPassosFluxo: f ? f.passos.length : 0,
+            imagensManual,
+            imagensFluxo,
+            acesso: m ? m.acesso : "",
+            colsBanco
+        }}));
+        """
+
+        res = subprocess.run(["node", "-e", node_script], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, f"Erro: {res.stderr}")
+        d = json.loads(res.stdout.strip())
+
+        self.assertTrue(d["manualExiste"], "TUT-PAT-13 deve existir em MANUAIS")
+        self.assertTrue(d["fluxoExiste"], "TUT-PAT-13 deve existir em FLUXOS")
+        self.assertEqual(d["qtdPassosManual"], 5, "TUT-PAT-13 deve possuir 5 passos no manual")
+        self.assertEqual(d["qtdPassosFluxo"], 5, "TUT-PAT-13 deve possuir 5 passos no simulador")
+        self.assertEqual(len(d["imagensManual"]), 5, "TUT-PAT-13 deve referenciar as 5 capturas reais no manual")
+        self.assertEqual(len(d["imagensFluxo"]), 5, "TUT-PAT-13 deve referenciar as 5 capturas reais no simulador")
+        for rel_src in set(d["imagensManual"] + d["imagensFluxo"]):
+            caminho_img = (APP_DIR / rel_src).resolve()
+            self.assertTrue(caminho_img.exists(), f"Imagem real ausente no disco: {caminho_img}")
+        self.assertIn("Alterações", d["acesso"])
+        self.assertIn("patrimonio.bem.id_material", d["colsBanco"])
+        self.assertIn("liquidacao.item_nota_fiscal.id_material", d["colsBanco"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
